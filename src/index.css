@@ -1,0 +1,214 @@
+﻿@import "tailwindcss";
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Instrument Sans:Bold";
+  src: url("https://static.figma.com/font/InstrumentSans_wdth_wght__1")
+    format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Instrument Sans:Medium";
+  src: url("https://static.figma.com/font/InstrumentSans_wdth_wght__1")
+    format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Instrument Sans:Regular";
+  src: url("https://static.figma.com/font/InstrumentSans_wdth_wght__1")
+    format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Noto Sans Math:Regular";
+  src: url("https://static.figma.com/font/NotoSansMath-Regular_1")
+    format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Noto Sans Symbols2:Regular";
+  src: url("https://static.figma.com/font/NotoSansSymbols2-Regular_5")
+    format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Noto Sans Symbols:Medium";
+  src: url("https://static.figma.com/font/NotoSansSymbols-VF_2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Noto Sans:Medium";
+  src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Red Hat Display:Black";
+  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+}
+
+@font-face {
+  font-family: "Red Hat Display:Bold";
+  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Red Hat Display:ExtraBold";
+  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "Red Hat Display:Light";
+  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Red Hat Display:Medium";
+  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Red Hat Display:Regular";
+  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Roboto:Bold";
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Roboto:Medium";
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Roboto:Regular";
+  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+}
+
+html {
+  background: #ffffff;
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --font-sans: "Instrument Sans", sans-serif;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logo-marquee {
+  animation: logo-marquee 60s linear infinite;
+}
+
+.section-reveal {
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
+}
+
+.section-reveal-pending:not(:focus-within) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    animation-duration: 180s;
+  }
+
+  .section-reveal.section-reveal-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #ffffff;
+}
+
+[class*="Instrument_Sans"] {
+  font-variation-settings: "wdth" 100;
+}
+
+button,
+a {
+  cursor: pointer;
+}
+
+button,
+[data-name="pp-button-instance"],
+[data-name="EXPERIMENTE"],
+[data-name="cta"] {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+button:not(:disabled):hover,
+[data-name="pp-button-instance"]:hover,
+[data-name="EXPERIMENTE"]:hover,
+[data-name="cta"]:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  [data-name="pp-button-instance"],
+  [data-name="EXPERIMENTE"],
+  [data-name="cta"] {
+    transition: none;
+  }
+
+  button:not(:disabled):hover,
+  [data-name="pp-button-instance"]:hover,
+  [data-name="EXPERIMENTE"]:hover,
+  [data-name="cta"]:hover {
+    transform: none;
+  }
+}

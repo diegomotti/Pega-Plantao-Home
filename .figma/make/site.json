@@ -1,0 +1,14 @@
+{
+  "title": "Pega Plantão - Líder em Gestão de Escalas e Plantões",
+  "description": "Create stunning landing pages effortlessly using HTML and Tailwind CSS, ensuring perfect alignment with your design vision and branding.",
+  "robots": {
+    "index": false
+  },
+  "icons": {
+    "icon": "/assets/favicon.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
