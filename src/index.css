@@ -57,10 +57,16 @@ body {
   margin: 0;
   min-width: 320px;
   background: #ffffff;
+  font-family: var(--font-sans);
 }
 
 [class*="Instrument_Sans"] {
+  font-family: var(--font-sans);
   font-variation-settings: "wdth" 100;
+}
+
+[class*="Roboto:"] {
+  font-family: var(--font-roboto);
 }
 
 button,
