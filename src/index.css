@@ -1,123 +1,6 @@
-﻿@import "tailwindcss";
+﻿@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
 @import "./tokens.css";
-
-@font-face {
-  font-family: "Instrument Sans:Bold";
-  src: url("https://static.figma.com/font/InstrumentSans_wdth_wght__1")
-    format("woff2");
-  font-style: normal;
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: "Instrument Sans:Medium";
-  src: url("https://static.figma.com/font/InstrumentSans_wdth_wght__1")
-    format("woff2");
-  font-style: normal;
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "Instrument Sans:Regular";
-  src: url("https://static.figma.com/font/InstrumentSans_wdth_wght__1")
-    format("woff2");
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "Noto Sans Math:Regular";
-  src: url("https://static.figma.com/font/NotoSansMath-Regular_1")
-    format("woff2");
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "Noto Sans Symbols2:Regular";
-  src: url("https://static.figma.com/font/NotoSansSymbols2-Regular_5")
-    format("woff2");
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "Noto Sans Symbols:Medium";
-  src: url("https://static.figma.com/font/NotoSansSymbols-VF_2")
-    format("woff2");
-  font-style: normal;
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "Noto Sans:Medium";
-  src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "Red Hat Display:Black";
-  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 900;
-}
-
-@font-face {
-  font-family: "Red Hat Display:Bold";
-  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: "Red Hat Display:ExtraBold";
-  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 800;
-}
-
-@font-face {
-  font-family: "Red Hat Display:Light";
-  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 300;
-}
-
-@font-face {
-  font-family: "Red Hat Display:Medium";
-  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "Red Hat Display:Regular";
-  src: url("https://static.figma.com/font/RedHatDisplay_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "Roboto:Bold";
-  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-}
-
-@font-face {
-  font-family: "Roboto:Medium";
-  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "Roboto:Regular";
-  src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-}
 
 html {
   background: #ffffff;
@@ -126,6 +9,12 @@ html {
 
 @theme {
   --font-sans: "Instrument Sans", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --font-secondary: "Roboto", sans-serif;
+  --font-red-hat-display: "Red Hat Display", sans-serif;
+  --font-alternative: "Red Hat Display", sans-serif;
+  --font-serif: "Libre Bodoni", serif;
+  --font-mono: "Courier Prime", monospace;
 }
 
 @keyframes logo-marquee {
