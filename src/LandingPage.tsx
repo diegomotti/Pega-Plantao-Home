@@ -46,7 +46,6 @@ const financePatternBackground = asset("background-finance-pattern.png")
 
 const mobileScheduleMockup = asset("mockup-mobile-schedule.png")
 
-const heroMobilePhoneShadow = asset("hero-mobile/shadow-hero-phone.svg")
 
 const freeTrialHospitalBackground = asset("background-free-trial-hospital.png")
 
@@ -249,336 +248,6 @@ function Header() {
   )
 }
 
-const slides = [1, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((number) =>
-  asset(`slides/slide-${String(number).padStart(2, "0")}.jpg`),
-)
-
-function shuffleSlides(previousGroup?: string[]) {
-  const shuffled = [...slides]
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(Math.random() * (index + 1))
-    const currentSlide = shuffled[index]
-    shuffled[index] = shuffled[randomIndex]
-    shuffled[randomIndex] = currentSlide
-  }
-
-  if (previousGroup) {
-    return [
-      ...shuffled.filter((slide) => !previousGroup.includes(slide)),
-      ...shuffled.filter((slide) => previousGroup.includes(slide)),
-    ]
-  }
-
-  return shuffled
-}
-
-function shuffleIndexes(length: number) {
-  const shuffled = Array.from({ length }, (_, index) => index)
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(Math.random() * (index + 1))
-    const currentIndex = shuffled[index]
-    shuffled[index] = shuffled[randomIndex]
-    shuffled[randomIndex] = currentIndex
-  }
-
-  return shuffled
-}
-
-function createSlideGroups(previousGroup?: string[]) {
-  const shuffledSlides = shuffleSlides(previousGroup)
-  const groupCount = Math.ceil(shuffledSlides.length / 4)
-  return Array.from({ length: groupCount }, (_, index) =>
-    Array.from(
-      { length: 4 },
-      (_, slideIndex) => shuffledSlides[(index * 4 + slideIndex) % shuffledSlides.length],
-    ),
-  )
-}
-
-function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia(query)
-    const update = () => setMatches(mediaQuery.matches)
-
-    update()
-    mediaQuery.addEventListener("change", update)
-    return () => mediaQuery.removeEventListener("change", update)
-  }, [query])
-
-  return matches
-}
-
-/**
- * Six fixed tiles from the mobile hero frame in Figma (HOME MOBILE, node
- * 1:6638). Each tile crops the portrait photo with the exact offset and
- * scale used by the design, then color grades it with a hard-light overlay.
- */
-const mobileHeroTiles: Array<{
-  src: string
-  style: CSSProperties
-}> = [
-  {
-    src: asset("hero-mobile/tile-1.jpg"),
-    style: { width: "107.72%", height: "261.55%", left: "-5%", top: "-47.8%" },
-  },
-  {
-    src: asset("hero-mobile/tile-2.jpg"),
-    style: {
-      width: "101.67%",
-      height: "246.86%",
-      left: "-0.95%",
-      top: "-36.78%",
-    },
-  },
-  {
-    src: asset("hero-mobile/tile-3.jpg"),
-    style: {
-      width: "119.46%",
-      height: "209.71%",
-      left: "-9.83%",
-      top: "-18.29%",
-    },
-  },
-  {
-    src: asset("hero-mobile/tile-4.jpg"),
-    style: {
-      width: "123.64%",
-      height: "217.14%",
-      left: "-10.88%",
-      top: "-15.14%",
-    },
-  },
-  {
-    src: asset("hero-mobile/tile-5.jpg"),
-    style: {
-      width: "139.33%",
-      height: "244.57%",
-      left: "-19.04%",
-      top: "-17.71%",
-    },
-  },
-  {
-    src: asset("hero-mobile/tile-6.jpg"),
-    style: {
-      width: "161.51%",
-      height: "283.43%",
-      left: "-31.8%",
-      top: "-35.71%",
-    },
-  },
-]
-
-function HeroMobileCollage() {
-  return (
-    <div className="relative md:hidden">
-      <div
-        className="grid grid-cols-2 gap-px bg-[#f9f0de]"
-        role="img"
-        aria-label="Profissionais de saúde"
-      >
-        {mobileHeroTiles.map(({ src, style }) => (
-          <div
-            key={src}
-            className="relative isolate aspect-[205/150.105] overflow-hidden bg-[#f9f0de]"
-          >
-            <img
-              alt=""
-              className="pointer-events-none absolute max-w-none"
-              style={style}
-              src={src}
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[#6d8191] mix-blend-hard-light"
-            />
-          </div>
-        ))}
-      </div>
-      {/*
-       * Phone from the same Figma frame (node 1:6941): 140.064 x 338.914 at
-       * x=137, y=441 — centered on the 414px canvas, 220px below the collage
-       * top (48.55% of its height) and overhanging ~106px past its bottom.
-       */}
-      <div className="pointer-events-none absolute left-1/2 top-[48.55%] z-[1] w-[33.83%] -translate-x-1/2">
-        <div className="relative z-10 aspect-[140.064/338.914] w-full overflow-hidden">
-          <img
-            alt="Aplicativo Pega Plantão"
-            className="absolute left-[-143.09%] top-[-7.58%] h-[113.7%] w-[387.18%] max-w-none"
-            src={mobileScheduleMockup}
-          />
-        </div>
-        <img
-          alt=""
-          aria-hidden="true"
-          className="absolute left-[-21.42%] top-[85.87%] z-0 h-[25.24%] w-[157.07%] max-w-none"
-          src={heroMobilePhoneShadow}
-        />
-      </div>
-    </div>
-  )
-}
-
-function Hero() {
-  const showSlidesCarousel = useMediaQuery("(min-width: 768px)")
-  const [slideState, setSlideState] = useState(() => ({
-    groups: createSlideGroups(),
-    groupIndex: 0,
-    backgroundGroup: null as string[] | null,
-    revealOrder: shuffleIndexes(4),
-    revealedCount: 4,
-  }))
-  const [isPaused, setIsPaused] = useState(false)
-  const [settledSlides, setSettledSlides] = useState<string[]>([])
-  const currentGroup = slideState.groups[slideState.groupIndex]
-  const currentGroupReady = currentGroup.every((slide) =>
-    settledSlides.includes(slide),
-  )
-
-  const markSlideSettled = (slide: string) => {
-    setSettledSlides((current) =>
-      current.includes(slide) ? current : [...current, slide],
-    )
-  }
-
-  useEffect(() => {
-    if (
-      isPaused ||
-      !currentGroupReady ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return
-    }
-
-    const delay =
-      slideState.revealedCount < 4 ? 700 + Math.random() * 1800 : 3000
-    const timeoutId = window.setTimeout(() => {
-      if (slideState.revealedCount < 4) {
-        setSlideState({
-          ...slideState,
-          revealedCount: slideState.revealedCount + 1,
-        })
-        return
-      }
-
-      const nextGroupIndex = slideState.groupIndex + 1
-      if (nextGroupIndex < slideState.groups.length) {
-        setSlideState({
-          ...slideState,
-          groupIndex: nextGroupIndex,
-          backgroundGroup: slideState.groups[slideState.groupIndex],
-          revealOrder: shuffleIndexes(4),
-          revealedCount: 0,
-        })
-        return
-      }
-
-      setSlideState({
-        groups: createSlideGroups(slideState.groups[slideState.groupIndex]),
-        groupIndex: 0,
-        backgroundGroup: slideState.groups[slideState.groupIndex],
-        revealOrder: shuffleIndexes(4),
-        revealedCount: 0,
-      })
-    }, delay)
-
-    return () => window.clearTimeout(timeoutId)
-  }, [currentGroupReady, isPaused, slideState])
-
-  return (
-    <section id="home">
-      <div className="px-4 pt-8 pb-4 text-center">
-        <p
-          className={`${regular} text-4xl tracking-tighter text-pp-palette-primary-900`}
-        >
-          Venha para o
-        </p>
-        <h1
-          className={`${regular} text-5xl tracking-tighter text-pp-label-primary sm:text-8xl xl:text-[120px] xl:leading-[125px]`}
-        >
-          <strong className="text-pp-palette-primary-700">Líder</strong> em
-          Gestão de Escalas
-        </h1>
-      </div>
-      <div className="mt-4">
-        {showSlidesCarousel ? (
-          <div
-            className="relative grid grid-cols-2 gap-0.5 bg-[#f9f0de] lg:grid-cols-4"
-            role="region"
-            aria-label="Fotos de profissionais de saúde"
-            aria-roledescription="carrossel"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            onFocus={() => setIsPaused(true)}
-            onBlur={() => setIsPaused(false)}
-          >
-            {slideState.backgroundGroup && (
-              <div
-                className="relative col-span-full row-start-1 row-end-2 grid grid-cols-2 gap-0.5 lg:grid-cols-4"
-                aria-hidden="true"
-              >
-                {slideState.backgroundGroup.map((slide) => (
-                  <div
-                    key={slide}
-                    className="relative h-87.5 w-full overflow-hidden bg-[#f9f0de]"
-                  >
-                    <img
-                      alt=""
-                      className="pointer-events-none absolute inset-0 size-full object-cover"
-                      src={slide}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="relative z-10 col-span-full row-start-1 row-end-2 grid grid-cols-2 gap-0.5 lg:grid-cols-4">
-              {currentGroup.map((slide, slideIndex) => {
-                const isRevealed =
-                  (slideState.backgroundGroup !== null || currentGroupReady) &&
-                  slideState.revealOrder
-                    .slice(0, slideState.revealedCount)
-                    .includes(slideIndex)
-
-                return (
-                  <div
-                    key={slide}
-                    className={`relative h-87.5 w-full overflow-hidden bg-[#f9f0de] transition-opacity duration-700 motion-reduce:transition-none ${
-                      isRevealed ? "opacity-100" : "opacity-0"
-                    }`}
-                  >
-                    <img
-                      alt=""
-                      className="pointer-events-none absolute inset-0 size-full object-cover"
-                      src={slide}
-                      onLoad={() => markSlideSettled(slide)}
-                      onError={() => {
-                        console.error(
-                          `Não foi possível carregar a imagem: ${slide}`,
-                        )
-                        markSlideSettled(slide)
-                      }}
-                    />
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        ) : (
-          <HeroMobileCollage />
-        )}
-      </div>
-      <div className="relative z-10 -mb-10 mt-8 flex justify-center lg:-mt-8">
-        <YellowButton className={`px-8 py-4 text-xl ${bold}`}>
-          COMECE AGORA!
-        </YellowButton>
-      </div>
-    </section>
-  )
-}
-
 type FeatureColumnProps = {
   icon: ReactNode
 
@@ -646,21 +315,31 @@ function Stat({
 
 function Features() {
   return (
-    <section className="bg-gradient-to-b from-[#f2fbff] to-white pb-16 pt-20">
-      <h2
-        className={`${regular} px-4 text-center text-4xl tracking-tighter text-pp-palette-primary-900 md:text-[50px]`}
-      >
-        Gestão de <span className="text-pp-palette-primary">equipes</span> e{" "}
-        <span className="text-pp-palette-primary">plantões</span> efetiva
-      </h2>
+    <section
+      id="home"
+      className="bg-gradient-to-b from-[#f2fbff] to-white pt-12 lg:pt-16"
+    >
+      <div className="px-4 text-center">
+        <p
+          className={`${regular} text-4xl tracking-tighter text-pp-palette-primary-900`}
+        >
+          Venha para o
+        </p>
+        <h1
+          className={`${regular} text-5xl tracking-tighter text-pp-label-primary sm:text-8xl xl:text-[120px] xl:leading-[125px]`}
+        >
+          <strong className="text-pp-palette-primary-700">Líder</strong> em
+          Gestão de Escalas
+        </h1>
+      </div>
 
-      <div className="mx-auto mt-11 max-w-300 px-4 xl:px-0 pt-6">
+      <div className="mx-auto mt-16 max-w-300 px-4 pt-6 xl:px-0 lg:mt-20">
         <div className="grid gap-10 rounded-t-[20px] bg-white px-6 pb-10 pt-16 shadow-[15px_15px_80px_0px_rgba(0,0,0,0.1)] lg:min-h-115 lg:grid-cols-[1fr_274px_1fr] lg:gap-12 lg:px-12">
           <FeatureColumn
             icon={<Icon icon="checkinFacial" />}
             title={
               <>
-                <p>
+                <p className="mt-3">
                   Check-in <span className={`${regular}`}>e</span> Check-out
                 </p>
                 <p className={regular}>facial, no app ou na web</p>
@@ -702,7 +381,7 @@ function Features() {
             icon={<Icon icon="pie" />}
             title={
               <>
-                <p>
+                <p className="mt-3">
                   <span className={regular}>Gerencie</span> trocas, folgas
                 </p>
                 <p>
@@ -711,9 +390,9 @@ function Features() {
               </>
             }
             bullets={[
-              "Invista seu tempo no que não consegue; automatizar. As escalas deixe conosc",
+              "Foque na estratégia e automatize a gestão de escalas",
 
-              "40+ relatórios com 1 clique;",
+              "40+ relatórios gerenciais em um 1 clique, com indicadores prontos para tomada de decisão",
 
               "Cálculo de valores brutos e líquidos;",
 
@@ -772,6 +451,11 @@ function Features() {
             label="plantões gerenciados"
           />
         </div>
+      </div>
+      <div className="relative z-10 -mb-9 mt-14 flex justify-center">
+        <YellowButton className={`h-17.5 w-71 text-xl ${bold}`}>
+          COMECE AGORA!
+        </YellowButton>
       </div>
     </section>
   )
@@ -1554,7 +1238,6 @@ export default function LandingPage() {
   return (
     <div ref={pageRef} className="relative w-full overflow-x-clip bg-white">
       <Header />
-      <Hero />
       <Features />
       <Logos />
       <div id="planos" className="border-t border-[#bcf2ff]">

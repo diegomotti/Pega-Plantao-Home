@@ -8,7 +8,7 @@ const checkinModuleIcon = `${assetPathPrefix}/icon-module-checkin.svg`;
 const monthlyPrices = {
   "50": "499",
   "100": "799",
-  "100+": "1.299",
+  "100+": "Fale conosco",
 } as const;
 
 type CheckboxProps = {
@@ -114,8 +114,12 @@ export default function Planos() {
             <div className="content-stretch flex gap-2.5 items-start relative shrink-0 w-full" data-node-id="37:549">
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-95" data-node-id="10:473">
                 <p className="[word-break:break-word] font-['Instrument_Sans:Bold'] font-bold leading-[0] relative shrink-0 text-pp-palette-primary text-[0px] whitespace-nowrap" data-node-id="1:6390">
-                  <span className="leading-[34px] text-[40px]">R$ {monthlyPrices[teamSize]}</span>
-                  <span className="font-['Instrument_Sans:Regular'] font-normal leading-[34px] text-[40px]">/mês</span>
+                  <span className="leading-[34px] text-[40px]">
+                    {teamSize === "100+" ? monthlyPrices[teamSize] : `R$ ${monthlyPrices[teamSize]}`}
+                  </span>
+                  {teamSize !== "100+" && (
+                    <span className="font-['Instrument_Sans:Regular'] font-normal leading-[34px] text-[40px]">/mês</span>
+                  )}
                 </p>
               </div>
               <div className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Medium'] font-medium h-11 leading-[0] min-w-px relative text-pp-palette-primary" data-node-id="37:551">
@@ -142,13 +146,13 @@ export default function Planos() {
               <div className="content-stretch flex gap-3 items-center relative shrink-0" data-node-id="1:6395" data-name="Frame">
                 <Checkbox className="block cursor-pointer relative shrink-0 size-5" state />
                 <p className="[word-break:break-word] font-['Instrument_Sans:Regular'] font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap" data-node-id="1:6397">
-                  Mais de 35 relatórios
+                  Mais de 40 relatórios
                 </p>
               </div>
               <div className="content-stretch flex gap-3 items-center relative shrink-0 w-full" data-node-id="1:6398" data-name="Frame">
                 <Checkbox className="block cursor-pointer relative shrink-0 size-5" state />
                 <p className="[word-break:break-word] flex-[1_0_0] font-['Instrument_Sans:Regular'] font-normal leading-[16px] min-w-px relative text-pp-palette-gray-700 text-sm" data-node-id="1:6400">
-                  Registro de Entrada e Saída pelo aplicativo
+                  Registro de Entrada e Saída pelo aplicativo com Geolocalização
                 </p>
               </div>
               <div className="content-stretch flex gap-3 items-center relative shrink-0" data-node-id="1:6401" data-name="Frame">
@@ -181,7 +185,7 @@ export default function Planos() {
               <div className="content-stretch flex gap-3 items-center relative shrink-0" data-node-id="20:1632" data-name="Frame">
                 <Checkbox className="block cursor-pointer relative shrink-0 size-5" state />
                 <p className="[word-break:break-word] font-['Instrument_Sans:Regular'] font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap" data-node-id="20:1634">
-                  Suporte via e-mail e chat
+                  Suporte humano via e-mail e chat
                 </p>
               </div>
             </div>
@@ -196,7 +200,7 @@ export default function Planos() {
               <div className="content-stretch flex gap-3 items-center relative shrink-0" data-node-id="37:561" data-name="Frame">
                 <Checkbox className="block cursor-pointer relative shrink-0 size-5" state />
                 <p className="[word-break:break-word] font-['Instrument_Sans:Regular'] font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap" data-node-id="37:563">
-                  Mais de 35 relatórios
+                  Mais de 40 relatórios
                 </p>
               </div>
               <div className="content-stretch flex gap-3 items-center relative shrink-0 w-full" data-node-id="37:564" data-name="Frame">
@@ -253,11 +257,12 @@ export default function Planos() {
               </p>
             </div>
             <div className="[word-break:break-word] font-['Instrument_Sans:Regular'] font-normal leading-[0] min-w-full relative shrink-0 text-pp-palette-secondary text-sm w-[min-content]" data-node-id="1:6418">
-              <p className="leading-tight mb-0">+ Automação de remessas bancárias</p>
+              <p className="leading-tight mb-0">+ Automação de remessas bancárias (CNAB 240)</p>
               <p className="leading-tight mb-0">+ Controle de pagamentos de plantões</p>
               <p className="leading-tight mb-0">+ Controle de lançamentos avulsos</p>
               <p className="leading-tight mb-0">+ Gestão de Bonificações</p>
               <p className="leading-tight">+ Gestão de Produtividade</p>
+              <p className="leading-tight">+ Valor Bruto</p>
             </div>
           </div>
           <a className="bg-[#d18e00] content-stretch flex items-start justify-center px-6 py-4 relative rounded-full shrink-0 w-full" data-node-id="1:6419" data-name="cta">
