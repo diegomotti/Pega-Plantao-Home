@@ -1,41 +1,40 @@
-# figma-make-app
+# Pega Plantão — Home: regras do projeto
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+Landing page em **HTML + Tailwind CSS v4**, na mesma estrutura do projeto
+Pega Plantão - Modern (sem React, Vite ou TypeScript).
 
-## Development Server
+## Estrutura
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+- `public/index.html` — a página inteira (seções marcadas com comentários `===== … =====`).
+- `public/app.js` — `<pp-icon>` e interações: header, menu mobile, abas de equipe,
+  depoimentos, animação das seções e live reload.
+- `public/styles.css` — **gerado** pelo Tailwind. Nunca edite à mão.
+- `public/assets/` — imagens da landing; `public/assets/icons/` traz os ícones do
+  Lumen DS + `icons.json` (copiados do Modern).
+- `src/input.css` — entrada do Tailwind: tokens, `@theme`, base, `pp-btn` e estilos da landing.
+- `src/tokens.lumen.css` — snapshot gerado por `npm run sync:tokens`. Não edite à mão.
+- `scripts/sync-tokens.mjs` — baixa o tokens.json publicado do Lumen DS.
+- `server.js` — servidor estático de `public/` com live reload (porta 8443).
 
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+## CSS: edite só `src/input.css`
 
-## Project Structure
+- `public/styles.css` é gerado a partir de `src/input.css` (`npm run build:css`,
+  ou `npm run dev` / `npm run watch:css` em modo watch).
+- Toda mudança de estilo vai em classes no HTML ou em `src/input.css`.
+- Se o build falhar, corrija a causa em `src/input.css` — não remende `public/styles.css`.
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+## Interações sem framework
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+Estados ficam em atributos, e o Tailwind estiliza pelas variantes:
 
-## Dependencies
+- Header: `data-scrolled` e `data-menu-open` no `<header data-header>`
+  (`data-scrolled:shadow-…`, `lg:group-data-scrolled/header:h-20`).
+- Links do menu: `aria-current="location"` na seção ativa.
+- Menu mobile: `#mobile-menu[hidden]` + `aria-expanded` no `[data-menu-toggle]`.
+- Abas de equipe: `role="tab"` com `aria-selected`; cada painel é um `role="tabpanel"` com `hidden`.
+- Depoimentos de empresas: blocos `[data-company-slide]`, só um sem `hidden`.
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+## Código
 
-## Styling
-
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
-
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
-
-## Code quality
-
-- Use double quotes for strings containing apostrophes (`"We're here to help"`), or escape them in single-quoted strings. An unescaped apostrophe in a single-quoted string breaks the build.
-- Ensure JSX tags are closed and braces are balanced.
-- Export components as default exports.
+- Use aspas duplas em strings com apóstrofo no JS.
+- Textos da interface em português do Brasil.
