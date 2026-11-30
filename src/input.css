@@ -1,0 +1,414 @@
+@import "tailwindcss";
+/* ---------------------------------------------------------------------------
+   Tokens — referência ao Lumen DS publicado (mesma base do Pega Plantão - Modern).
+
+   tokens.lumen.css é gerado por `npm run sync:tokens`, que baixa o catálogo
+   de https://pegaplantao-lumen-ds.netlify.app/tokens.json. Não edite à mão.
+   --------------------------------------------------------------------------- */
+@import "./tokens.lumen.css";
+
+@source "../public/**/*.html";
+@source "../public/**/*.js";
+
+/* ---------------------------------------------------------------------------
+   Theme — maps the design tokens to Tailwind utilities (igual ao Modern).
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --font-secondary: "Roboto", sans-serif;
+  --font-red-hat-display: "Red Hat Display", sans-serif;
+  --font-alternative: "Red Hat Display", sans-serif;
+  --font-serif: "Libre Bodoni", serif;
+  --font-mono: "Courier Prime", monospace;
+
+  /* Primary Palette (Lumen DS) */
+  --color-primary-25: var(--pp-palette-primary-25);
+  --color-primary-50: var(--pp-palette-primary-50);
+  --color-primary-100: var(--pp-palette-primary-100);
+  --color-primary-200: var(--pp-palette-primary-200);
+  --color-primary-300: var(--pp-palette-primary-300);
+  --color-primary-400: var(--pp-palette-primary-400);
+  --color-primary-500: var(--pp-palette-primary-500);
+  --color-primary-600: var(--pp-palette-primary-600);
+  --color-primary-700: var(--pp-palette-primary-700);
+  --color-primary-800: var(--pp-palette-primary-800);
+  --color-primary-900: var(--pp-palette-primary-900);
+  --color-primary-925: var(--pp-palette-primary-925);
+  --color-primary-950: var(--pp-palette-primary-950);
+  --color-primary: var(--pp-palette-primary-500);
+
+  /* Secondary Palette (Lumen DS) */
+  --color-secondary-50: var(--pp-palette-secondary-50);
+  --color-secondary-100: var(--pp-palette-secondary-100);
+  --color-secondary-200: var(--pp-palette-secondary-200);
+  --color-secondary-300: var(--pp-palette-secondary-300);
+  --color-secondary-400: var(--pp-palette-secondary-400);
+  --color-secondary-500: var(--pp-palette-secondary-500);
+  --color-secondary-600: var(--pp-palette-secondary-600);
+  --color-secondary-700: var(--pp-palette-secondary-700);
+  --color-secondary-800: var(--pp-palette-secondary-800);
+  --color-secondary-900: var(--pp-palette-secondary-900);
+  --color-secondary-950: var(--pp-palette-secondary-950);
+  --color-secondary: var(--pp-palette-secondary-500);
+
+  /* Tertiary Palette (Lumen DS) */
+  --color-tertiary-50: var(--pp-palette-tertiary-50);
+  --color-tertiary-100: var(--pp-palette-tertiary-100);
+  --color-tertiary-200: var(--pp-palette-tertiary-200);
+  --color-tertiary-300: var(--pp-palette-tertiary-300);
+  --color-tertiary-400: var(--pp-palette-tertiary-400);
+  --color-tertiary-500: var(--pp-palette-tertiary-500);
+  --color-tertiary-600: var(--pp-palette-tertiary-600);
+  --color-tertiary-700: var(--pp-palette-tertiary-700);
+  --color-tertiary-800: var(--pp-palette-tertiary-800);
+  --color-tertiary-900: var(--pp-palette-tertiary-900);
+  --color-tertiary-950: var(--pp-palette-tertiary-950);
+  --color-tertiary: var(--pp-palette-tertiary-500);
+
+  /* Gray Palette (Lumen DS) */
+  --color-gray-50: var(--pp-palette-gray-50);
+  --color-gray-100: var(--pp-palette-gray-100);
+  --color-gray-200: var(--pp-palette-gray-200);
+  --color-gray-300: var(--pp-palette-gray-300);
+  --color-gray-400: var(--pp-palette-gray-400);
+  --color-gray-500: var(--pp-palette-gray-500);
+  --color-gray-600: var(--pp-palette-gray-600);
+  --color-gray-700: var(--pp-palette-gray-700);
+  --color-gray-800: var(--pp-palette-gray-800);
+  --color-gray-900: var(--pp-palette-gray-900);
+  --color-gray-950: var(--pp-palette-gray-950);
+  --color-gray: var(--pp-palette-gray-500);
+
+  /* Cyan Palette (Lumen DS) */
+  --color-cyan-50: var(--pp-palette-cyan-50);
+  --color-cyan-100: var(--pp-palette-cyan-100);
+  --color-cyan-200: var(--pp-palette-cyan-200);
+  --color-cyan-300: var(--pp-palette-cyan-300);
+  --color-cyan-400: var(--pp-palette-cyan-400);
+  --color-cyan-500: var(--pp-palette-cyan-500);
+  --color-cyan-600: var(--pp-palette-cyan-600);
+  --color-cyan-700: var(--pp-palette-cyan-700);
+  --color-cyan-800: var(--pp-palette-cyan-800);
+  --color-cyan-900: var(--pp-palette-cyan-900);
+  --color-cyan-950: var(--pp-palette-cyan-950);
+  --color-cyan: var(--pp-palette-cyan-500);
+
+  /* Green Palette (Lumen DS) */
+  --color-green-50: var(--pp-palette-green-50);
+  --color-green-100: var(--pp-palette-green-100);
+  --color-green-200: var(--pp-palette-green-200);
+  --color-green-300: var(--pp-palette-green-300);
+  --color-green-400: var(--pp-palette-green-400);
+  --color-green-500: var(--pp-palette-green-500);
+  --color-green-600: var(--pp-palette-green-600);
+  --color-green-700: var(--pp-palette-green-700);
+  --color-green-800: var(--pp-palette-green-800);
+  --color-green-900: var(--pp-palette-green-900);
+  --color-green-950: var(--pp-palette-green-950);
+  --color-green: var(--pp-palette-green-500);
+
+  /* Red Palette (Lumen DS) */
+  --color-red-50: var(--pp-palette-red-50);
+  --color-red-100: var(--pp-palette-red-100);
+  --color-red-200: var(--pp-palette-red-200);
+  --color-red-300: var(--pp-palette-red-300);
+  --color-red-400: var(--pp-palette-red-400);
+  --color-red-500: var(--pp-palette-red-500);
+  --color-red-600: var(--pp-palette-red-600);
+  --color-red-700: var(--pp-palette-red-700);
+  --color-red-800: var(--pp-palette-red-800);
+  --color-red-900: var(--pp-palette-red-900);
+  --color-red-950: var(--pp-palette-red-950);
+  --color-red: var(--pp-palette-red-500);
+
+  /* Semantic shortcuts */
+  --color-line: var(--pp-palette-gray-100);
+  --color-nav-line: var(--pp-palette-secondary-100);
+  --color-ink: var(--pp-palette-primary-800);
+  --color-muted: var(--pp-palette-gray-500);
+  --color-nav: var(--pp-palette-secondary-500);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    background: #ffffff;
+    scroll-behavior: smooth;
+  }
+
+  /* A landing usa fundo branco (o Modern usa o gradiente ciano do app). */
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: #ffffff;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-500);
+    color: #fff;
+  }
+
+  /* Icons are injected by the <pp-icon> custom element (see public/app.js). */
+  pp-icon {
+    display: inline-flex;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  pp-icon > svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@layer utilities {
+  .scrollbar-slim {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--pp-palette-gray-500) 30%, transparent) transparent;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--pp-palette-gray-500) 25%, transparent);
+    border-radius: 999px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Components
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* ------------------------------------------------------------- buttons */
+  .pp-btn {
+    --pp-btn-filled: var(--pp-palette-primary-500);
+    --pp-btn-filled-label: var(--pp-palette-white);
+    --pp-btn-filled-hover: var(--pp-palette-primary-800);
+    --pp-btn-filled-active: var(--pp-palette-primary-400);
+    --pp-btn-outline-label: var(--pp-palette-primary-500);
+    --pp-btn-outline-active: var(--pp-palette-primary-400);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500;
+    border: 1px solid currentColor;
+    background: var(--pp-btn-filled);
+    color: var(--pp-btn-filled-label);
+  }
+
+  .pp-btn--primary-25 {
+    --pp-btn-filled: var(--pp-palette-primary-25);
+    --pp-btn-filled-label: var(--pp-palette-primary-800);
+    --pp-btn-filled-hover: var(--pp-palette-primary-500);
+    --pp-btn-filled-active: var(--pp-palette-primary-50);
+    --pp-btn-outline-label: var(--pp-palette-primary-25);
+    --pp-btn-outline-active: var(--pp-palette-primary-700);
+  }
+
+  .pp-btn--app-primary {
+    --pp-btn-filled: var(--pp-palette-primary-800);
+    --pp-btn-filled-hover: var(--pp-palette-primary-500);
+    --pp-btn-filled-active: var(--pp-palette-primary-700);
+    --pp-btn-outline-label: var(--pp-palette-primary-300);
+  }
+
+  .pp-btn--secondary {
+    --pp-btn-filled: var(--pp-palette-secondary-100);
+    --pp-btn-filled-label: var(--pp-palette-black);
+    --pp-btn-filled-hover: var(--pp-palette-secondary-200);
+    --pp-btn-filled-active: var(--pp-palette-secondary-200);
+    --pp-btn-outline-label: var(--pp-palette-white);
+    --pp-btn-outline-active: color-mix(in srgb, var(--pp-palette-white) 70%, transparent);
+  }
+
+  .pp-btn--tertiary {
+    --pp-btn-filled: var(--pp-palette-tertiary-500);
+    --pp-btn-filled-label: var(--pp-palette-black);
+    --pp-btn-filled-hover: var(--pp-palette-tertiary-600);
+    --pp-btn-filled-active: var(--pp-palette-tertiary-400);
+    --pp-btn-outline-label: var(--pp-palette-tertiary-500);
+    --pp-btn-outline-active: var(--pp-palette-tertiary-400);
+  }
+
+  .pp-btn--red {
+    --pp-btn-filled: var(--pp-palette-red-600);
+    --pp-btn-filled-hover: var(--pp-palette-red-700);
+    --pp-btn-filled-active: var(--pp-palette-red-500);
+    --pp-btn-outline-label: var(--pp-palette-red-500);
+    --pp-btn-outline-active: var(--pp-palette-red-500);
+  }
+
+  .pp-btn--green {
+    --pp-btn-filled: var(--pp-palette-green-600);
+    --pp-btn-filled-hover: var(--pp-palette-green-700);
+    --pp-btn-filled-active: var(--pp-palette-green-500);
+    --pp-btn-outline-label: var(--pp-palette-green-500);
+    --pp-btn-outline-active: var(--pp-palette-green-500);
+  }
+
+  .pp-btn--gray {
+    --pp-btn-filled: var(--pp-palette-gray-500);
+    --pp-btn-filled-hover: var(--pp-palette-gray-700);
+    --pp-btn-filled-active: var(--pp-palette-gray-400);
+    --pp-btn-outline-label: var(--pp-palette-gray-500);
+    --pp-btn-outline-active: var(--pp-palette-gray-400);
+  }
+
+  .pp-btn--white {
+    --pp-btn-filled: var(--pp-palette-white);
+    --pp-btn-filled-label: var(--pp-palette-black);
+    --pp-btn-filled-hover: var(--pp-palette-secondary-50);
+    --pp-btn-filled-active: var(--pp-palette-secondary-50);
+    --pp-btn-outline-label: var(--pp-palette-white);
+    --pp-btn-outline-active: color-mix(in srgb, var(--pp-palette-white) 70%, transparent);
+    @apply shadow-sm;
+  }
+
+  .pp-btn:not(:disabled):hover {
+    background: var(--pp-btn-filled-hover);
+  }
+
+  .pp-btn:not(:disabled):active {
+    background: var(--pp-btn-filled-active);
+  }
+
+  .pp-btn--outline,
+  .pp-btn--text {
+    background: transparent;
+    color: var(--pp-btn-outline-label);
+  }
+
+  .pp-btn--outline {
+    border: 1px solid currentColor;
+  }
+
+  /* Ícones monocromáticos (brancos) dentro de botões seguem a cor do texto:
+     brancos no botão preenchido, na cor da borda no botão outline. */
+  .pp-btn pp-icon[monochrome="true"] svg :is([fill="white"], [fill="#fff"], [fill="#FFF"], [fill="#ffffff"], [fill="#FFFFFF"]) {
+    fill: currentColor;
+  }
+
+  .pp-btn pp-icon[monochrome="true"] svg :is([stroke="white"], [stroke="#fff"], [stroke="#FFF"], [stroke="#ffffff"], [stroke="#FFFFFF"]) {
+    stroke: currentColor;
+  }
+
+  .pp-btn--outline:not(:disabled):hover,
+  .pp-btn--text:not(:disabled):hover {
+    background: color-mix(in srgb, var(--pp-btn-outline-label) 10%, transparent);
+  }
+
+  .pp-btn--outline:not(:disabled):active,
+  .pp-btn--text:not(:disabled):active {
+    background: color-mix(in srgb, var(--pp-btn-outline-label) 10%, transparent);
+    color: var(--pp-btn-outline-active);
+  }
+
+  .pp-btn--text.pp-btn--tertiary {
+    color: var(--pp-palette-tertiary-700);
+  }
+
+  .pp-btn--text.pp-btn--tertiary:not(:disabled):hover {
+    background: var(--pp-palette-tertiary-50);
+  }
+
+  .pp-btn--text.pp-btn--tertiary:not(:disabled):active {
+    background: var(--pp-palette-tertiary-50);
+    color: var(--pp-btn-outline-active);
+  }
+
+  .pp-btn--icon {
+    @apply size-9 p-0;
+  }
+
+  .pp-btn--square { @apply rounded-none; }
+  .pp-btn--medium-rounded { @apply rounded-xl; }
+  .pp-btn--pill { @apply rounded-full; }
+
+  .pp-btn:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Landing page
+   --------------------------------------------------------------------------- */
+
+/* Faixa de logos de clientes: o grupo é duplicado no HTML e desliza metade. */
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logo-marquee {
+  animation: logo-marquee 60s linear infinite;
+}
+
+/* Seções aparecem ao entrar na tela (classes aplicadas por public/app.js). */
+.section-reveal {
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
+}
+
+.section-reveal-pending:not(:focus-within) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Botões e CTAs sobem 1px no hover. */
+button,
+[data-name="pp-button-instance"],
+[data-name="EXPERIMENTE"],
+[data-name="cta"] {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+button:not(:disabled):hover,
+[data-name="pp-button-instance"]:hover,
+[data-name="EXPERIMENTE"]:hover,
+[data-name="cta"]:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee {
+    animation-duration: 180s;
+  }
+
+  .section-reveal.section-reveal-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  button,
+  [data-name="pp-button-instance"],
+  [data-name="EXPERIMENTE"],
+  [data-name="cta"] {
+    transition: none;
+  }
+
+  button:not(:disabled):hover,
+  [data-name="pp-button-instance"]:hover,
+  [data-name="EXPERIMENTE"]:hover,
+  [data-name="cta"]:hover {
+    transform: none;
+  }
+}
