@@ -5,7 +5,11 @@
   :root, :host {
     --font-sans: "Instrument Sans", sans-serif;
     --font-mono: "Courier Prime", monospace;
+    --color-red-500: var(--pp-palette-red-500);
+    --color-green-500: var(--pp-palette-green-500);
     --color-cyan-50: var(--pp-palette-cyan-50);
+    --color-cyan-500: var(--pp-palette-cyan-500);
+    --color-gray-500: var(--pp-palette-gray-500);
     --color-white: #fff;
     --spacing: 0.25rem;
     --text-xs: 0.75rem;
@@ -46,9 +50,11 @@
     --text-pp-sm: var(--pp-font-size-text-sm);
     --font-roboto: "Roboto", sans-serif;
     --color-primary-500: var(--pp-palette-primary-500);
+    --color-primary-700: var(--pp-palette-primary-700);
     --color-primary-800: var(--pp-palette-primary-800);
     --color-primary-900: var(--pp-palette-primary-900);
     --color-primary: var(--pp-palette-primary-500);
+    --color-secondary-500: var(--pp-palette-secondary-500);
     --color-tertiary-50: var(--pp-palette-tertiary-50);
     --color-tertiary-100: var(--pp-palette-tertiary-100);
     --color-tertiary-300: var(--pp-palette-tertiary-300);
@@ -2377,6 +2383,55 @@
   }
   .pp-btn pp-icon[monochrome="true"] svg :is([stroke="white"], [stroke="#fff"], [stroke="#FFF"], [stroke="#ffffff"], [stroke="#FFFFFF"]) {
     stroke: currentColor;
+  }
+  pp-icon[color] {
+    --pp-icon-color: currentColor;
+    color: var(--pp-icon-color);
+  }
+  pp-icon[color="primary"] {
+    --pp-icon-color: var(--color-primary-500);
+  }
+  pp-icon[color="secondary"] {
+    --pp-icon-color: var(--color-secondary-500);
+  }
+  pp-icon[color="tertiary"] {
+    --pp-icon-color: var(--color-tertiary-500);
+  }
+  pp-icon[color="cyan"] {
+    --pp-icon-color: var(--color-cyan-500);
+  }
+  pp-icon[color="gray"] {
+    --pp-icon-color: var(--color-gray-500);
+  }
+  pp-icon[color="green"] {
+    --pp-icon-color: var(--color-green-500);
+  }
+  pp-icon[color="red"] {
+    --pp-icon-color: var(--color-red-500);
+  }
+  pp-icon[color="white"] {
+    --pp-icon-color: var(--pp-palette-white);
+  }
+  pp-icon[color="black"] {
+    --pp-icon-color: var(--pp-palette-black);
+  }
+  pp-icon[color] svg [fill="#1678dc" i] {
+    fill: var(--pp-icon-color);
+  }
+  pp-icon[color] svg [stroke="#1678dc" i] {
+    stroke: var(--pp-icon-color);
+  }
+  pp-icon[color]:is([monochrome]:not([monochrome="false"]), [data-monochrome]:not([data-monochrome="false"])) svg :is([fill="white" i], [fill="#fff" i], [fill="#ffffff" i]) {
+    fill: var(--pp-icon-color);
+  }
+  pp-icon[color]:is([monochrome]:not([monochrome="false"]), [data-monochrome]:not([data-monochrome="false"])) svg :is([stroke="white" i], [stroke="#fff" i], [stroke="#ffffff" i]) {
+    stroke: var(--pp-icon-color);
+  }
+  pp-icon[color][tone="solid"] svg [fill]:not([fill="none"]) {
+    fill: var(--pp-icon-color);
+  }
+  pp-icon[color][tone="solid"] svg [stroke]:not([stroke="none"]) {
+    stroke: var(--pp-icon-color);
   }
   .pp-btn--outline:not(:disabled):hover, .pp-btn--text:not(:disabled):hover {
     background: var(--pp-btn-outline-label);

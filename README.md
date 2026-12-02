@@ -56,6 +56,17 @@ paletas do Lumen DS, não as cores padrão do Tailwind.
 `<pp-icon>` (em `public/app.js`) resolve `type` + `name` pelo `icons.json` e
 injeta o SVG. As imagens próprias da landing continuam como `<img>` em `public/assets/`.
 
+Cores do DS pelo atributo `color` (mesmas regras do Modern, em `src/input.css`):
+`primary`, `secondary`, `tertiary`, `cyan`, `gray`, `green`, `red`, `white`,
+`black`, ou `custom` com `--pp-icon-color`. Só a cor principal do SVG
+(`#1678DC`) muda; `tone="solid"` pinta o ícone inteiro numa cor só.
+
+```html
+<pp-icon type="tools" name="lock" color="secondary" tone="solid"></pp-icon>
+<pp-icon type="tools" name="lock" color="custom" tone="solid"
+         style="--pp-icon-color: var(--color-primary-700)"></pp-icon>
+```
+
 ## Botões
 
 `pp-btn` + cor (`pp-btn--tertiary`, `pp-btn--white`…) + estilo (`pp-btn--outline`,
