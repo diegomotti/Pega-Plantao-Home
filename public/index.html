@@ -1,1658 +1,1357 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pega Plantão - Líder em Gestão de Escalas e Plantões</title>
-    <meta
-      name="description"
-      content="Gestão de escalas e plantões na web e no app: check-in facial, trocas e folgas, relatórios e módulos de financeiro e credenciamento."
-    />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta property="og:title" content="Pega Plantão - Líder em Gestão de Escalas e Plantões" />
-    <link rel="icon" href="/assets/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
-  </head>
-  <body>
-    <main class="mx-auto w-full overflow-x-clip bg-white">
-      <div class="relative w-full overflow-x-clip bg-white">
-        <!-- ===== Espaço do header fixo ===== -->
-        <div aria-hidden="true" class="h-20 lg:h-26"></div>
-        <!-- ===== Header (menu desktop + menu hambúrguer no mobile) ===== -->
-        <header
-          class="group/header fixed inset-x-0 top-0 z-50 border-b border-pp-palette-secondary-100 bg-white transition-shadow duration-300 data-scrolled:shadow-[0_20px_50px_rgba(0,0,0,0.12)] data-menu-open:shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
-          data-header=""
-        >
-          <div
-            class="mx-auto flex h-20 max-w-480 items-center justify-between gap-6 px-4 transition-[height] duration-300 sm:px-10 lg:h-26 lg:group-data-scrolled/header:h-20"
-          >
-            <a class="shrink-0" href="#home"
-              ><img
-                alt="Pega Plantão"
-                class="block h-[25px] w-50 max-w-none sm:h-[31.286px] sm:w-62.5"
-                src="/assets/logo-pega-plantao-header.svg"
-            /></a>
-            <nav
-              class="hidden items-center gap-6 whitespace-nowrap text-base text-pp-palette-primary-900 lg:flex xl:gap-10 font-medium"
-            >
-              <a
-                aria-current="location"
-                class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
-                data-nav-link=""
-                href="#home"
-                >HOME</a
-              ><a
-                class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
-                data-nav-link=""
-                href="#planos"
-                >PLANOS E MÓDULOS</a
-              ><a
-                class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
-                data-nav-link=""
-                href="https://www.pegaplantao.com.br/quemsomos"
-                >SOBRE NÓS</a
-              ><a
-                class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
-                data-nav-link=""
-                href="https://www.pegaplantao.com.br/contato/"
-                >CONTATO</a
-              >
-            </nav>
-            <div class="hidden shrink-0 items-stretch lg:flex">
-              <button
-                class="flex items-center justify-center gap-2.5 bg-pp-palette-primary-500 px-10 py-[15px] text-base text-white font-bold rounded-l-full"
-                type="button"
-              >
-                <span class="relative block size-5 shrink-0"
-                  ><span class="absolute inset-[10%_0_12.75%_0]"
-                    ><img alt="" class="block size-full max-w-none" src="/assets/icon-users.svg" /></span></span
-                ><span class="leading-4.5">LOGIN</span></button
-              ><button
-                class="flex items-center justify-center bg-pp-palette-tertiary-500 px-10 py-4 text-base leading-4.5 text-pp-palette-primary-900 font-bold rounded-r-full"
-                type="button"
-              >
-                EXPERIMENTE
-              </button>
-            </div>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pega Plantão - Líder em Gestão de Escalas e Plantões</title>
+  <meta name="description"
+    content="Gestão de escalas e plantões na web e no app: check-in facial, trocas e candidaturas, relatórios e módulos de financeiro e credenciamento." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Pega Plantão - Líder em Gestão de Escalas e Plantões" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+
+<body>
+  <main class="mx-auto w-full overflow-x-clip bg-white">
+    <div class="relative w-full overflow-x-clip bg-white">
+      <!-- ===== Espaço do header fixo ===== -->
+      <div aria-hidden="true" class="h-20 lg:h-26"></div>
+      <!-- ===== Header (menu desktop + menu hambúrguer no mobile) ===== -->
+      <header
+        class="group/header fixed inset-x-0 top-0 z-50 border-b border-pp-palette-secondary-100 bg-white transition-shadow duration-300 data-scrolled:shadow-[0_20px_50px_rgba(0,0,0,0.12)] data-menu-open:shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
+        data-header="">
+        <div
+          class="mx-auto flex h-20 max-w-480 items-center justify-between gap-6 px-4 transition-[height] duration-300 sm:px-10 lg:h-26 lg:group-data-scrolled/header:h-20">
+          <a class="shrink-0" href="#home"><img alt="Pega Plantão"
+              class="block h-[25px] w-50 max-w-none sm:h-[31.286px] sm:w-62.5"
+              src="/assets/logo-pega-plantao-header.svg" /></a>
+          <nav
+            class="hidden items-center gap-6 whitespace-nowrap text-base text-pp-palette-primary-900 lg:flex xl:gap-10 font-medium">
+            <a aria-current="location"
+              class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
+              data-nav-link="" href="#home">HOME</a><a
+              class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
+              data-nav-link="" href="#planos">PLANOS E MÓDULOS</a><a
+              class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
+              data-nav-link="" href="https://www.pegaplantao.com.br/quemsomos">SOBRE NÓS</a><a
+              class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
+              data-nav-link="" href="https://www.pegaplantao.com.br/contato/">CONTATO</a>
+          </nav>
+          <div class="hidden shrink-0 items-stretch lg:flex">
             <button
-              aria-controls="mobile-menu"
-              aria-expanded="false"
-              aria-label="Abrir menu"
-              class="group/toggle flex size-11 shrink-0 items-center justify-center rounded-full border border-pp-palette-secondary-200 text-pp-palette-primary-900 lg:hidden"
-              data-menu-toggle=""
-              type="button"
-            >
-              <svg
-                aria-hidden="true"
-                class="size-6"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-width="2"
-                viewbox="0 0 24 24"
-              >
-                <path class="group-aria-expanded/toggle:hidden" d="M4 7h16M4 12h16M4 17h16"></path>
-                <path class="hidden group-aria-expanded/toggle:block" d="M6 6l12 12M18 6L6 18"></path>
-              </svg>
+              class="flex items-center justify-center gap-2.5 bg-pp-palette-primary-500 px-10 py-[15px] text-base text-white font-bold rounded-l-full"
+              type="button">
+              <span class="relative block size-5 shrink-0"><span class="absolute inset-[10%_0_12.75%_0]"><img alt=""
+                    class="block size-full max-w-none" src="/assets/icon-users.svg" /></span></span><span
+                class="leading-4.5">LOGIN</span></button><button
+              class="flex items-center justify-center bg-pp-palette-tertiary-500 px-10 py-4 text-base leading-4.5 text-pp-palette-primary-900 font-bold rounded-r-full"
+              type="button">
+              EXPERIMENTE
             </button>
           </div>
+          <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu"
+            class="group/toggle flex size-11 shrink-0 items-center justify-center rounded-full border border-pp-palette-secondary-200 text-pp-palette-primary-900 lg:hidden"
+            data-menu-toggle="" type="button">
+            <svg aria-hidden="true" class="size-6" fill="none" stroke="currentColor" stroke-linecap="round"
+              stroke-width="2" viewbox="0 0 24 24">
+              <path class="group-aria-expanded/toggle:hidden" d="M4 7h16M4 12h16M4 17h16"></path>
+              <path class="hidden group-aria-expanded/toggle:block" d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+          </button>
+        </div>
+        <div
+          class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-pp-palette-secondary-100 bg-white px-4 pb-6 pt-4 sm:px-10 lg:hidden"
+          hidden="" id="mobile-menu">
+          <nav class="flex flex-col gap-1 text-base text-pp-palette-primary-900 font-medium">
+            <a aria-current="location"
+              class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
+              data-nav-link="" href="#home">HOME</a><a
+              class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
+              data-nav-link="" href="#planos">PLANOS E MÓDULOS</a><a
+              class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
+              data-nav-link="" href="#sobre">SOBRE NÓS</a><a
+              class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
+              data-nav-link="" href="#contato">CONTATO</a>
+          </nav>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <button
+              class="flex items-center justify-center gap-2.5 bg-pp-palette-primary-500 px-10 py-[15px] text-base text-white font-bold rounded-full sm:flex-1"
+              type="button">
+              <span class="relative block size-5 shrink-0"><span class="absolute inset-[10%_0_12.75%_0]"><img alt=""
+                    class="block size-full max-w-none" src="/assets/icon-users.svg" /></span></span><span
+                class="leading-4.5">LOGIN</span></button><button
+              class="flex items-center justify-center bg-pp-palette-tertiary-500 px-10 py-4 text-base leading-4.5 text-pp-palette-primary-900 font-bold rounded-full sm:flex-1"
+              type="button">
+              EXPERIMENTE
+            </button>
+          </div>
+        </div>
+      </header>
+      <!-- ===== Hero: título + recursos + números ===== -->
+      <section class="bg-gradient-to-b from-[#f2fbff] to-white pt-12 lg:pt-12" id="home">
+        <div class="px-4 text-center">
+          <p class="font-normal text-4xl tracking-tighter text-pp-palette-primary-900">Venha para o</p>
+          <h1
+            class="font-normal text-5xl tracking-tighter text-pp-label-primary sm:text-8xl xl:text-[120px] xl:leading-[115px]">
+            <strong class="text-pp-palette-primary-700">Líder</strong> em Gestão de Escalas
+          </h1>
+        </div>
+        <div class="mx-auto mt-16 max-w-300 px-4 xl:px-0 lg:mt-20">
           <div
-            class="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-pp-palette-secondary-100 bg-white px-4 pb-6 pt-4 sm:px-10 lg:hidden"
-            hidden=""
-            id="mobile-menu"
-          >
-            <nav class="flex flex-col gap-1 text-base text-pp-palette-primary-900 font-medium">
-              <a
-                aria-current="location"
-                class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
-                data-nav-link=""
-                href="#home"
-                >HOME</a
-              ><a
-                class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
-                data-nav-link=""
-                href="#planos"
-                >PLANOS E MÓDULOS</a
-              ><a
-                class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
-                data-nav-link=""
-                href="#sobre"
-                >SOBRE NÓS</a
-              ><a
-                class="rounded-full border border-transparent px-6 py-3 aria-[current=location]:border-pp-palette-secondary-200 aria-[current=location]:font-bold aria-[current=location]:text-pp-palette-primary"
-                data-nav-link=""
-                href="#contato"
-                >CONTATO</a
-              >
-            </nav>
-            <div class="mt-5 flex flex-col gap-3 sm:flex-row">
-              <button
-                class="flex items-center justify-center gap-2.5 bg-pp-palette-primary-500 px-10 py-[15px] text-base text-white font-bold rounded-full sm:flex-1"
-                type="button"
-              >
-                <span class="relative block size-5 shrink-0"
-                  ><span class="absolute inset-[10%_0_12.75%_0]"
-                    ><img alt="" class="block size-full max-w-none" src="/assets/icon-users.svg" /></span></span
-                ><span class="leading-4.5">LOGIN</span></button
-              ><button
-                class="flex items-center justify-center bg-pp-palette-tertiary-500 px-10 py-4 text-base leading-4.5 text-pp-palette-primary-900 font-bold rounded-full sm:flex-1"
-                type="button"
-              >
-                EXPERIMENTE
-              </button>
-            </div>
-          </div>
-        </header>
-        <!-- ===== Hero: título + recursos + números ===== -->
-        <section class="bg-gradient-to-b from-[#f2fbff] to-white pt-12 lg:pt-12" id="home">
-          <div class="px-4 text-center">
-            <p class="font-normal text-4xl tracking-tighter text-pp-palette-primary-900">Venha para o</p>
-            <h1
-              class="font-normal text-5xl tracking-tighter text-pp-label-primary sm:text-8xl xl:text-[120px] xl:leading-[115px]"
-            >
-              <strong class="text-pp-palette-primary-700">Líder</strong> em Gestão de Escalas
-            </h1>
-          </div>
-          <div class="mx-auto mt-16 max-w-300 px-4 xl:px-0 lg:mt-20">
-            <div
-              class="grid gap-10 rounded-t-[20px] bg-white px-6 pb-10 pt-16 shadow-[15px_15px_80px_0px_rgba(0,0,0,0.1)] lg:min-h-115 lg:grid-cols-[1fr_274px_1fr] lg:gap-12 lg:px-12"
-            >
-              <div class="flex flex-col">
-                <div class="flex items-start gap-5">
-                  <div
-                    class="flex h-20 w-12 shrink-0 items-center justify-center rounded-[7px] border-2 border-pp-palette-gray-200"
-                  >
-                    <div class="relative size-7.5">
-                      <img alt="" class="block size-full max-w-none" src="/assets/icon-facial-checkin.svg" />
-                    </div>
-                  </div>
-                  <div class="font-bold text-2xl leading-7 tracking-[-0.3px] text-pp-palette-primary">
-                    <p class="mt-3">Check-in <span class="font-normal">e</span> Check-out</p>
-                    <p class="font-normal">facial, no app ou na web</p>
-                  </div>
-                </div>
-                <ul
-                  class="font-medium mt-9 flex list-disc flex-col gap-5 ps-6 text-base leading-5 text-pp-palette-gray"
-                >
-                  <li>Registro de Entrada e Saída com 3 tipos de validação;</li>
-                  <li>Visão das escalas disponível na palma da mão e em tempo real;</li>
-                  <li>Provisionamento;</li>
-                  <li>Controle de remuneração de cada equipe;</li>
-                  <li>Atendemos clientes com equipes entre 30 e 50 mil profissionais.</li>
-                </ul>
-              </div>
-              <div class="relative order-first flex justify-center -mt-21 -mb-15 xs:-mb-0 lg:-mb-55 lg:[order:unset]">
-                <div class="relative z-10 h-165 w-68.5 shrink-0 overflow-hidden">
-                  <img
-                    alt="Aplicativo Pega Plantão"
-                    class="pointer-events-none absolute left-[-143.09%] top-[-50px] h-[113.71%] w-[387.18%] max-w-none"
-                    src="/assets/mockup-mobile-schedule.png"
-                  />
-                </div>
+            class="grid gap-10 rounded-t-[20px] pb-10 pt-6 lg:min-h-115 lg:grid-cols-[1fr_274px_1fr] lg:gap-12 lg:bg-white lg:px-12 lg:pt-16 lg:shadow-[15px_15px_80px_0px_rgba(0,0,0,0.1)]">
+            <div class="flex flex-col">
+              <div class="flex items-start gap-5">
                 <div
-                  class="pointer-events-none absolute -bottom-[19px] left-1/2 hidden h-12.5 w-[313px] -translate-x-1/2 lg:block"
-                >
-                  <div class="absolute inset-[-60%_-9.58%]">
-                    <img alt="" class="block size-full max-w-none" src="/assets/shadow-mobile-mockup.svg" />
+                  class="flex h-20 w-12 shrink-0 items-center justify-center rounded-[7px] border-2 border-pp-palette-gray-200">
+                  <div class="relative size-7.5">
+                    <img alt="" class="block size-full max-w-none" src="/assets/icon-facial-checkin.svg" />
                   </div>
+                </div>
+                <div class="font-bold text-2xl leading-7 tracking-[-0.3px] text-pp-palette-primary">
+                  <p class="mt-3">Check-in <span class="font-normal">e</span> Check-out</p>
+                  <p class="font-normal">facial, no app ou na web</p>
                 </div>
               </div>
-              <div class="flex flex-col">
-                <div class="flex items-start gap-5">
-                  <div
-                    class="flex h-20 w-12 shrink-0 items-center justify-center rounded-[7px] border-2 border-pp-palette-gray-200"
-                  >
-                    <div class="relative size-7.5">
-                      <div class="absolute inset-[6.67%_6.1%_3.33%_3.33%]">
-                        <img alt="" class="block size-full max-w-none" src="/assets/icon-pie-chart.svg" />
-                      </div>
-                    </div>
-                  </div>
-                  <div class="font-bold text-2xl leading-7 tracking-[-0.3px] text-pp-palette-primary">
-                    <p class="mt-3">
-                      <span class="font-normal">Gerencie</span> trocas, folgas
-                      <span class="font-normal">e antecipe decisões</span>
-                    </p>
-                  </div>
+              <ul class="font-medium mt-9 flex list-disc flex-col gap-5 ps-6 text-base leading-5 text-pp-palette-gray">
+                <li>Registro de Entrada e Saída com 3 tipos de validação;</li>
+                <li>Visão das escalas disponível na palma da mão e em tempo real;</li>
+                <li>Credenciamento e documentação.</li>
+                <li>Controle de remuneração, bonificação e produtividade de cada equipe;</li>
+                <li>Atendemos clientes com equipes entre 30 e 50 mil profissionais.</li>
+                <li>O aplicativo de gestão de escalas mais bem avaliado!</li>
+              </ul>
+            </div>
+            <div class="relative order-first flex justify-center -mt-10 lg:-mt-21 mb-0 lg:-mb-55 lg:order-[unset]">
+              <div class="relative z-10 h-165 w-68.5 shrink-0 overflow-hidden">
+                <img alt="Aplicativo Pega Plantão"
+                  class="pointer-events-none absolute left-[-143.09%] -top-12.5 h-[113.71%] w-[387.18%] max-w-none"
+                  src="/assets/mockup-mobile-schedule.png" />
+              </div>
+              <div
+                class="pointer-events-none absolute -bottom-[19px] left-1/2 hidden h-12.5 w-[313px] -translate-x-1/2 lg:block">
+                <div class="absolute inset-[-60%_-9.58%]">
+                  <img alt="" class="block size-full max-w-none" src="/assets/shadow-mobile-mockup.svg" />
                 </div>
-                <ul
-                  class="font-medium mt-9 flex list-disc flex-col gap-5 ps-6 text-base leading-5 text-pp-palette-gray"
-                >
-                  <li>Foque na estratégia e automatize a gestão de escalas</li>
-                  <li>40+ relatórios gerenciais em um 1 clique, com indicadores prontos para tomada de decisão</li>
-                  <li>Cálculo de valores brutos e líquidos;</li>
-                  <li>Integrações com diferentes softwares;</li>
-                  <li>A solução ideal para plantões médicos, assistenciais, entre outros.</li>
-                </ul>
               </div>
             </div>
-            <div
-              class="relative flex h-auto flex-col items-center justify-between gap-6 overflow-hidden rounded-b-[20px] px-8 py-8 text-center sm:flex-row sm:text-left lg:h-40 lg:px-15 lg:py-0"
-            >
-              <div
-                class="absolute inset-0 bg-pp-palette-primary-500"
-                style="
+            <div class="flex flex-col">
+              <div class="flex items-start gap-5">
+                <div
+                  class="flex h-20 w-12 shrink-0 items-center justify-center rounded-[7px] border-2 border-pp-palette-gray-200">
+                  <div class="relative size-7.5">
+                    <div class="absolute inset-[6.67%_6.1%_3.33%_3.33%]">
+                      <img alt="" class="block size-full max-w-none" src="/assets/icon-pie-chart.svg" />
+                    </div>
+                  </div>
+                </div>
+                <div class="font-bold text-2xl leading-7 tracking-[-0.3px] text-pp-palette-primary">
+                  <p class="mt-3">
+                    <span class="font-normal">Gerencie</span> trocas<br>
+                    <span class="font-normal">e</span> antecipe decisões
+                  </p>
+                </div>
+              </div>
+              <ul class="font-medium mt-9 flex list-disc flex-col gap-5 ps-6 text-base leading-5 text-pp-palette-gray">
+                <li>Foque na estratégia e automatize a gestão de escalas</li>
+                <li>40+ relatórios gerenciais em um 1 clique, com indicadores prontos para tomada de decisão</li>
+                <li>Cálculo de valores brutos e líquidos;</li>
+                <li>API para integração</li>
+                <li>A solução ideal para plantões médicos, assistenciais, entre outros.</li>
+                <li>Controle de pagamentos, fechamento financeiro e remessa bancária!</li>
+              </ul>
+            </div>
+          </div>
+          <div
+            class="relative flex h-auto flex-col items-center justify-between gap-6 overflow-hidden rounded-b-[20px] px-8 py-8 text-center sm:flex-row sm:text-left lg:h-40 lg:px-15 lg:py-0">
+            <div class="absolute inset-0 bg-pp-palette-primary-500" style="
                   mask-image: url(&quot;/assets/mask-features-summary.svg&quot;);
                   mask-size: 100% 100%;
                   mask-repeat: no-repeat;
                   mask-position: 0 0;
-                "
-              >
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover opacity-50 mix-blend-lighten"
-                  src="/assets/background-finance-pattern.png"
-                />
-              </div>
-              <p class="font-medium relative text-[38px] leading-9 tracking-[-0.3px] text-white">
-                O que você está<br /><span class="font-bold">esperando</span>?
-              </p>
-              <button
-                class="flex items-center justify-center gap-[5px] rounded-full border border-[#d18e00] bg-pp-palette-tertiary-500 px-2.5 py-2 text-center text-pp-palette-gray-700 relative h-12.5 w-71 shrink-0"
-                type="button"
-              >
-                <span class="font-medium text-base">SOLICITE UM </span
-                ><span class="font-bold text-base">TESTE GRÁTIS</span>
-              </button>
+                ">
+              <img alt=""
+                class="pointer-events-none absolute inset-0 size-full max-w-none object-cover opacity-50 mix-blend-lighten"
+                src="/assets/background-finance-pattern.png" />
             </div>
-            <div class="mt-13 flex flex-col items-center justify-center gap-10 md:flex-row md:gap-24">
-              <div class="flex flex-col items-center">
-                <div class="flex items-center gap-5">
-                  <img alt="" class="block size-15 max-w-none" src="/assets/icon-registered-doctors.svg" />
-                  <p
-                    class="font-bold text-4xl leading-[62px] tracking-[-0.8px] text-pp-palette-primary-900 sm:text-6xl"
-                  >
-                    300 mil<span class="text-pp-palette-tertiary">+</span>
-                  </p>
-                </div>
-                <p class="font-normal text-2xl tracking-[-0.3px] text-pp-palette-primary sm:text-3xl">
-                  médicos cadastrados
-                </p>
-              </div>
-              <div class="flex flex-col items-center">
-                <div class="flex items-center gap-5">
-                  <img alt="" class="block size-13.5 max-w-none" src="/assets/icon-managed-shifts.svg" />
-                  <p
-                    class="font-bold text-4xl leading-[62px] tracking-[-0.8px] text-pp-palette-primary-900 sm:text-6xl"
-                  >
-                    50 milhões<span class="text-pp-palette-tertiary">+</span>
-                  </p>
-                </div>
-                <p class="font-normal text-2xl tracking-[-0.3px] text-pp-palette-primary sm:text-3xl">
-                  plantões gerenciados
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="relative z-10 -mb-9 mt-14 flex justify-center">
+            <p class="font-medium relative text-[38px] leading-9 tracking-[-0.3px] text-white">
+              O que você está<br /><span class="font-bold">esperando</span>?
+            </p>
             <button
-              class="flex items-center justify-center gap-[5px] rounded-full border border-[#d18e00] bg-pp-palette-tertiary-500 px-2.5 py-2 text-center text-pp-palette-gray-700 h-17.5 w-71 text-xl font-bold"
-              type="button"
-            >
-              COMECE AGORA!
+              class="flex items-center justify-center gap-[5px] rounded-full border border-[#d18e00] bg-pp-palette-tertiary-500 px-2.5 py-2 text-center text-pp-palette-gray-700 relative h-12.5 w-71 shrink-0"
+              type="button">
+              <span class="font-medium text-base">SOLICITE UM </span><span class="font-bold text-base">TESTE
+                GRÁTIS</span>
             </button>
           </div>
-        </section>
-        <!-- ===== Logos de clientes ===== -->
-        <section class="overflow-hidden border-t border-pp-palette-primary-50 bg-white py-[70px]" id="quem-usa">
-          <div class="logo-marquee flex w-max">
-            <div class="flex shrink-0 items-center gap-x-22 pr-22">
-              <div class="relative shrink-0" style="width: 165.161px; height: 45px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-dasa.png"
-                />
-              </div>
-              <div class="relative shrink-0" style="width: 217.13px; height: 55px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-vera-cruz-hospital.png"
-                />
-              </div>
-              <div class="relative shrink-0" style="width: 172.385px; height: 65px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-df-star.png"
-                />
-              </div>
-              <div class="relative shrink-0" style="width: 260.339px; height: 60px">
-                <div class="absolute inset-0 overflow-hidden">
-                  <img
-                    alt=""
-                    class="pointer-events-none absolute max-w-none"
-                    src="/assets/logo-instituto-responsabilidade-social.png"
-                    style="height: 322.03%; left: 0; top: -114.83%; width: 100%"
-                  />
-                </div>
-              </div>
-              <div class="relative shrink-0" style="width: 207px; height: 60px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-rede-americas.png"
-                />
-              </div>
-              <div class="relative shrink-0" style="width: 149.968px; height: 85px">
-                <div class="absolute inset-0 overflow-hidden">
-                  <img
-                    alt=""
-                    class="pointer-events-none absolute max-w-none"
-                    src="/assets/logo-hcor.png"
-                    style="height: 157.89%; left: -10.11%; top: -28.95%; width: 120.58%"
-                  />
-                </div>
-              </div>
-              <div class="relative shrink-0" style="width: 200.278px; height: 70px">
-                <div class="absolute inset-0 overflow-hidden">
-                  <img
-                    alt=""
-                    class="pointer-events-none absolute max-w-none"
-                    src="/assets/logo-unimed.png"
-                    style="height: 347.22%; left: -10.68%; top: -123.61%; width: 121.36%"
-                  />
-                </div>
-              </div>
-              <div class="relative shrink-0" style="width: 167px; height: 70px">
-                <div class="absolute inset-0 overflow-hidden">
-                  <img
-                    alt=""
-                    class="pointer-events-none absolute max-w-none"
-                    src="/assets/logo-hospital-leforte.png"
-                    style="height: 171.43%; left: -16.77%; top: -35.71%; width: 131.74%"
-                  />
-                </div>
-              </div>
-              <div class="relative shrink-0" style="width: 290.309px; height: 55px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-americas-health.png"
-                />
-              </div>
-            </div>
-            <div aria-hidden="true" class="flex shrink-0 items-center gap-x-22 pr-22">
-              <div class="relative shrink-0" style="width: 165.161px; height: 45px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-dasa.png"
-                />
-              </div>
-              <div class="relative shrink-0" style="width: 217.13px; height: 55px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-vera-cruz-hospital.png"
-                />
-              </div>
-              <div class="relative shrink-0" style="width: 172.385px; height: 65px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-df-star.png"
-                />
-              </div>
-              <div class="relative shrink-0" style="width: 260.339px; height: 60px">
-                <div class="absolute inset-0 overflow-hidden">
-                  <img
-                    alt=""
-                    class="pointer-events-none absolute max-w-none"
-                    src="/assets/logo-instituto-responsabilidade-social.png"
-                    style="height: 322.03%; left: 0; top: -114.83%; width: 100%"
-                  />
-                </div>
-              </div>
-              <div class="relative shrink-0" style="width: 207px; height: 60px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-rede-americas.png"
-                />
-              </div>
-              <div class="relative shrink-0" style="width: 149.968px; height: 85px">
-                <div class="absolute inset-0 overflow-hidden">
-                  <img
-                    alt=""
-                    class="pointer-events-none absolute max-w-none"
-                    src="/assets/logo-hcor.png"
-                    style="height: 157.89%; left: -10.11%; top: -28.95%; width: 120.58%"
-                  />
-                </div>
-              </div>
-              <div class="relative shrink-0" style="width: 200.278px; height: 70px">
-                <div class="absolute inset-0 overflow-hidden">
-                  <img
-                    alt=""
-                    class="pointer-events-none absolute max-w-none"
-                    src="/assets/logo-unimed.png"
-                    style="height: 347.22%; left: -10.68%; top: -123.61%; width: 121.36%"
-                  />
-                </div>
-              </div>
-              <div class="relative shrink-0" style="width: 167px; height: 70px">
-                <div class="absolute inset-0 overflow-hidden">
-                  <img
-                    alt=""
-                    class="pointer-events-none absolute max-w-none"
-                    src="/assets/logo-hospital-leforte.png"
-                    style="height: 171.43%; left: -16.77%; top: -35.71%; width: 131.74%"
-                  />
-                </div>
-              </div>
-              <div class="relative shrink-0" style="width: 290.309px; height: 55px">
-                <img
-                  alt=""
-                  class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                  src="/assets/logo-americas-health.png"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-        <!-- ===== Planos e módulos ===== -->
-        <div class="border-t border-pp-palette-primary-50" id="planos">
-          <div class="flex flex-col items-center bg-white px-4 pb-16 pt-20" data-name="Planos">
-            <div class="flex w-full flex-col gap-2.5 items-center" data-name="header">
-              <div
-                class="bg-pp-palette-primary-25 content-stretch flex items-start px-3 py-1.5 relative rounded-full shrink-0"
-                data-name="eyebrow"
-              >
-                <p
-                  class="[word-break:break-word] font-roboto font-normal leading-tight relative shrink-0 text-pp-palette-primary text-base whitespace-nowrap"
-                >
-                  Planos e Módulos
+          <div class="mt-13 flex flex-col items-center justify-center gap-10 md:flex-row md:gap-24">
+            <div class="flex flex-col items-center">
+              <div class="flex items-center gap-5">
+                <img alt="" class="block size-15 max-w-none" src="/assets/icon-registered-doctors.svg" />
+                <p class="font-bold text-4xl leading-[62px] tracking-[-0.8px] text-pp-palette-primary-900 sm:text-6xl">
+                  300 mil<span class="text-pp-palette-tertiary">+</span>
                 </p>
               </div>
-              <p
-                class="[word-break:break-word] font-normal leading-tight tracking-tighter sm:leading-[44px] relative shrink-0 text-pp-label-primary-900 text-3xl sm:text-[40px] text-center"
-              >
-                Acompanhe o ritmo da sua operação com uma gestão que se molda ao seu negócio.
-              </p>
-              <p
-                class="[word-break:break-word] font-normal leading-tight tracking-tight relative shrink-0 text-pp-palette-primary text-2xl text-center"
-              >
-                Comece com tudo que precisa, do completo ao avançado.
+              <p class="font-normal text-2xl tracking-[-0.3px] text-pp-palette-primary sm:text-3xl">
+                médicos cadastrados
               </p>
             </div>
-            <div class="mt-12 flex flex-col gap-3 items-center" data-name="toggle-section">
-              <p
-                class="[word-break:break-word] font-roboto font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-base text-center whitespace-nowrap"
-              >
-                Quantos profissionais atuam na sua equipe?
+            <div class="flex flex-col items-center">
+              <div class="flex items-center gap-5">
+                <img alt="" class="block size-13.5 max-w-none" src="/assets/icon-managed-shifts.svg" />
+                <p class="font-bold text-4xl leading-[62px] tracking-[-0.8px] text-pp-palette-primary-900 sm:text-6xl">
+                  60 milhões<span class="text-pp-palette-tertiary">+</span>
+                </p>
+              </div>
+              <p class="font-normal text-2xl tracking-[-0.3px] text-pp-palette-primary sm:text-3xl">
+                plantões gerenciados
               </p>
-              <div
-                aria-label="Tamanho da equipe"
-                class="bg-primary content-stretch flex h-10 items-start overflow-clip p-0.5 relative rounded-full shrink-0"
-                data-name="pp-iOS-component-SegmentedPicker"
-                data-team-tabs=""
-                role="tablist"
-              >
-                <button
-                  aria-controls="plano-pro-equipe-50"
-                  aria-selected="true"
-                  class="group/tab h-full relative shrink-0 w-27 sm:w-37.5 rounded-[7px] aria-selected:rounded-full aria-selected:bg-pp-palette-primary-25 aria-selected:border-[0.5px] aria-selected:border-[rgba(0,0,0,0.04)] aria-selected:border-solid aria-selected:drop-shadow-[0px_3px_4px_rgba(0,0,0,0.12),0px_3px_0.5px_rgba(0,0,0,0.04)]"
-                  data-name="_SegmentedPicker-option"
-                  id="aba-equipe-50"
-                  role="tab"
-                  tabindex="0"
-                  type="button"
-                >
-                  <span
-                    class="-translate-y-1/2 [word-break:break-word] absolute flex flex-col h-4 justify-center leading-[0] left-[8px] right-[8px] text-base text-center top-1/2 tracking-[-0.2px] font-roboto font-normal text-white group-aria-selected/tab:font-bold group-aria-selected/tab:text-pp-palette-primary-900"
-                    >Até 50</span
-                  ></button
-                ><button
-                  aria-controls="plano-pro-equipe-100"
-                  aria-selected="false"
-                  class="group/tab h-full relative shrink-0 w-27 sm:w-37.5 rounded-[7px] aria-selected:rounded-full aria-selected:bg-pp-palette-primary-25 aria-selected:border-[0.5px] aria-selected:border-[rgba(0,0,0,0.04)] aria-selected:border-solid aria-selected:drop-shadow-[0px_3px_4px_rgba(0,0,0,0.12),0px_3px_0.5px_rgba(0,0,0,0.04)]"
-                  data-name="_SegmentedPicker-option"
-                  id="aba-equipe-100"
-                  role="tab"
-                  tabindex="-1"
-                  type="button"
-                >
-                  <span
-                    class="-translate-y-1/2 [word-break:break-word] absolute flex flex-col h-4 justify-center leading-[0] left-[8px] right-[8px] text-base text-center top-1/2 tracking-[-0.2px] font-roboto font-normal text-white group-aria-selected/tab:font-bold group-aria-selected/tab:text-pp-palette-primary-900"
-                    >Até 100</span
-                  ></button
-                ><button
-                  aria-controls="plano-pro-equipe-mais-100"
-                  aria-selected="false"
-                  class="group/tab h-full relative shrink-0 w-27 sm:w-37.5 rounded-[7px] aria-selected:rounded-full aria-selected:bg-pp-palette-primary-25 aria-selected:border-[0.5px] aria-selected:border-[rgba(0,0,0,0.04)] aria-selected:border-solid aria-selected:drop-shadow-[0px_3px_4px_rgba(0,0,0,0.12),0px_3px_0.5px_rgba(0,0,0,0.04)]"
-                  data-name="_SegmentedPicker-option"
-                  id="aba-equipe-mais-100"
-                  role="tab"
-                  tabindex="-1"
-                  type="button"
-                >
-                  <span
-                    class="-translate-y-1/2 [word-break:break-word] absolute flex flex-col h-4 justify-center leading-[0] left-[8px] right-[8px] text-base text-center top-1/2 tracking-[-0.2px] font-roboto font-normal text-white group-aria-selected/tab:font-bold group-aria-selected/tab:text-pp-palette-primary-900"
-                    >Mais de 100</span
-                  >
-                </button>
+            </div>
+          </div>
+        </div>
+        <div class="relative z-10 -mb-9 mt-14 flex justify-center">
+          <button
+            class="flex items-center justify-center gap-[5px] rounded-full border border-[#d18e00] bg-pp-palette-tertiary-500 px-2.5 py-2 text-center text-pp-palette-gray-700 h-17.5 w-71 text-xl font-bold"
+            type="button">
+            COMECE AGORA!
+          </button>
+        </div>
+      </section>
+      <!-- ===== Logos de clientes ===== -->
+      <section class="overflow-hidden border-t border-pp-palette-primary-50 bg-white py-[70px]" id="quem-usa">
+        <div class="logo-marquee flex w-max">
+          <div class="flex shrink-0 items-center gap-x-22 pr-22">
+            <div class="relative shrink-0" style="width: 165.161px; height: 45px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-dasa.png" />
+            </div>
+            <div class="relative shrink-0" style="width: 217.13px; height: 55px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-vera-cruz-hospital.png" />
+            </div>
+            <div class="relative shrink-0" style="width: 172.385px; height: 65px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-df-star.png" />
+            </div>
+            <div class="relative shrink-0" style="width: 260.339px; height: 60px">
+              <div class="absolute inset-0 overflow-hidden">
+                <img alt="" class="pointer-events-none absolute max-w-none"
+                  src="/assets/logo-instituto-responsabilidade-social.png"
+                  style="height: 322.03%; left: 0; top: -114.83%; width: 100%" />
               </div>
             </div>
+            <div class="relative shrink-0" style="width: 207px; height: 60px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-rede-americas.png" />
+            </div>
+            <div class="relative shrink-0" style="width: 149.968px; height: 85px">
+              <div class="absolute inset-0 overflow-hidden">
+                <img alt="" class="pointer-events-none absolute max-w-none" src="/assets/logo-hcor.png"
+                  style="height: 157.89%; left: -10.11%; top: -28.95%; width: 120.58%" />
+              </div>
+            </div>
+            <div class="relative shrink-0" style="width: 200.278px; height: 70px">
+              <div class="absolute inset-0 overflow-hidden">
+                <img alt="" class="pointer-events-none absolute max-w-none" src="/assets/logo-unimed.png"
+                  style="height: 347.22%; left: -10.68%; top: -123.61%; width: 121.36%" />
+              </div>
+            </div>
+            <div class="relative shrink-0" style="width: 167px; height: 70px">
+              <div class="absolute inset-0 overflow-hidden">
+                <img alt="" class="pointer-events-none absolute max-w-none" src="/assets/logo-hospital-leforte.png"
+                  style="height: 171.43%; left: -16.77%; top: -35.71%; width: 131.74%" />
+              </div>
+            </div>
+            <div class="relative shrink-0" style="width: 290.309px; height: 55px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-americas-health.png" />
+            </div>
+          </div>
+          <div aria-hidden="true" class="flex shrink-0 items-center gap-x-22 pr-22">
+            <div class="relative shrink-0" style="width: 165.161px; height: 45px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-dasa.png" />
+            </div>
+            <div class="relative shrink-0" style="width: 217.13px; height: 55px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-vera-cruz-hospital.png" />
+            </div>
+            <div class="relative shrink-0" style="width: 172.385px; height: 65px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-df-star.png" />
+            </div>
+            <div class="relative shrink-0" style="width: 260.339px; height: 60px">
+              <div class="absolute inset-0 overflow-hidden">
+                <img alt="" class="pointer-events-none absolute max-w-none"
+                  src="/assets/logo-instituto-responsabilidade-social.png"
+                  style="height: 322.03%; left: 0; top: -114.83%; width: 100%" />
+              </div>
+            </div>
+            <div class="relative shrink-0" style="width: 207px; height: 60px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-rede-americas.png" />
+            </div>
+            <div class="relative shrink-0" style="width: 149.968px; height: 85px">
+              <div class="absolute inset-0 overflow-hidden">
+                <img alt="" class="pointer-events-none absolute max-w-none" src="/assets/logo-hcor.png"
+                  style="height: 157.89%; left: -10.11%; top: -28.95%; width: 120.58%" />
+              </div>
+            </div>
+            <div class="relative shrink-0" style="width: 200.278px; height: 70px">
+              <div class="absolute inset-0 overflow-hidden">
+                <img alt="" class="pointer-events-none absolute max-w-none" src="/assets/logo-unimed.png"
+                  style="height: 347.22%; left: -10.68%; top: -123.61%; width: 121.36%" />
+              </div>
+            </div>
+            <div class="relative shrink-0" style="width: 167px; height: 70px">
+              <div class="absolute inset-0 overflow-hidden">
+                <img alt="" class="pointer-events-none absolute max-w-none" src="/assets/logo-hospital-leforte.png"
+                  style="height: 171.43%; left: -16.77%; top: -35.71%; width: 131.74%" />
+              </div>
+            </div>
+            <div class="relative shrink-0" style="width: 290.309px; height: 55px">
+              <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+                src="/assets/logo-americas-health.png" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== Planos e módulos ===== -->
+      <section class="border-t border-pp-palette-primary-50" id="planos">
+        <div class="flex flex-col items-center bg-white px-4 pb-8 pt-20" data-name="Planos">
+          <div class="flex w-full flex-col gap-2.5 items-center" data-name="header">
             <div
-              class="mt-6 flex w-full max-w-302.5 flex-col items-stretch lg:flex-row lg:items-start"
-              data-name="plans-grid"
-            >
-              <div
-                class="bg-pp-palette-primary-25 border-2 border-pp-palette-primary-500 border-solid content-stretch drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] flex flex-[1_0_0] flex-col gap-6 items-start min-w-px p-8 relative rounded-[20px]"
-                data-name="card-base"
-              >
-                <div
-                  class="content-stretch flex flex-col gap-5 items-start relative shrink-0 w-full"
-                  data-name="card-header"
-                >
-                  <div class="content-stretch flex flex-wrap-reverse gap-2.5 items-start relative shrink-0 w-full">
-                    <div class="content-stretch flex flex-[1_0_auto] flex-col items-start relative">
-                      <p class="font-bold leading-7 relative shrink-0 text-pp-palette-primary-800 text-3xl w-full">
-                        Pega Plantão Pro
-                      </p>
-                    </div>
-                    <div
-                      class="bg-pp-palette-primary-500 content-stretch flex items-start px-2.5 py-1 relative rounded-full shrink-0"
-                      data-name="badge"
-                    >
-                      <p
-                        class="[word-break:break-word] font-roboto font-normal leading-tight relative shrink-0 text-base text-white whitespace-nowrap"
-                      >
-                        Ideal para começar
-                      </p>
-                    </div>
+              class="bg-pp-palette-cyan-100 content-stretch flex items-start px-6 py-2 relative rounded-full shrink-0"
+              data-name="badge">
+              <p
+                class="[word-break:break-word] font-roboto font-normal leading-tight relative shrink-0 text-base text-primary-800 whitespace-nowrap">
+                Planos e Módulos
+              </p>
+            </div>
+            <p
+              class="[word-break:break-word] font-normal leading-tight tracking-tighter sm:leading-[44px] relative shrink-0 text-pp-label-primary-900 text-3xl sm:text-[40px] text-center">
+              Acompanhe o ritmo da sua operação com uma gestão que se molda ao seu negócio.
+            </p>
+            <p
+              class="[word-break:break-word] font-normal leading-tight tracking-tight relative shrink-0 text-pp-palette-primary text-2xl text-center">
+              Comece com tudo que precisa, do completo ao avançado.
+            </p>
+          </div>
+          <div class="mt-12 flex w-full flex-col gap-3 items-center" data-name="toggle-section">
+            <p
+              class="[word-break:break-word] font-roboto font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-base text-center whitespace-nowrap">
+              Quantos usuários atuam na sua equipe?
+            </p>
+            <div aria-label="Tamanho da equipe"
+              class="bg-primary content-stretch flex h-10 w-full max-w-109 items-start overflow-clip p-0.5 relative rounded-full shrink-0 md:w-auto md:max-w-none"
+              data-name="pp-iOS-component-SegmentedPicker" data-team-tabs="" role="tablist">
+              <button aria-controls="plano-pro-equipe-50" aria-selected="true"
+                class="group/tab flex h-full min-w-0 flex-1 items-center justify-center px-1 md:w-37.5 md:flex-none md:px-2 relative rounded-[7px] aria-selected:rounded-full aria-selected:bg-pp-palette-primary-25 aria-selected:border-[0.5px] aria-selected:border-[rgba(0,0,0,0.04)] aria-selected:border-solid aria-selected:drop-shadow-[0px_3px_4px_rgba(0,0,0,0.12),0px_3px_0.5px_rgba(0,0,0,0.04)]"
+                data-name="_SegmentedPicker-option" id="aba-equipe-50" role="tab" tabindex="0" type="button">
+                <span
+                  class="block whitespace-nowrap text-center leading-4 text-xs min-[360px]:text-[13px] sm:text-sm md:text-base tracking-[-0.2px] font-roboto font-normal text-white group-aria-selected/tab:font-bold group-aria-selected/tab:text-pp-palette-primary-900">Até
+                  50</span>
+                </button>
+                  <button aria-controls="plano-pro-equipe-100" aria-selected="false"
+                class="group/tab flex h-full min-w-0 flex-1 items-center justify-center px-1 md:w-37.5 md:flex-none md:px-2 relative rounded-[7px] aria-selected:rounded-full aria-selected:bg-pp-palette-primary-25 aria-selected:border-[0.5px] aria-selected:border-[rgba(0,0,0,0.04)] aria-selected:border-solid aria-selected:drop-shadow-[0px_3px_4px_rgba(0,0,0,0.12),0px_3px_0.5px_rgba(0,0,0,0.04)]"
+                data-name="_SegmentedPicker-option" id="aba-equipe-100" role="tab" tabindex="-1" type="button">
+                <span
+                  class="block whitespace-nowrap text-center leading-4 text-xs min-[360px]:text-[13px] sm:text-sm md:text-base tracking-[-0.2px] font-roboto font-normal text-white group-aria-selected/tab:font-bold group-aria-selected/tab:text-pp-palette-primary-900">Até
+                  100</span>
+                </button>
+                <button aria-controls="plano-pro-equipe-200" aria-selected="false"
+                class="group/tab flex h-full min-w-0 flex-1 items-center justify-center px-1 md:w-37.5 md:flex-none md:px-2 relative rounded-[7px] aria-selected:rounded-full aria-selected:bg-pp-palette-primary-25 aria-selected:border-[0.5px] aria-selected:border-[rgba(0,0,0,0.04)] aria-selected:border-solid aria-selected:drop-shadow-[0px_3px_4px_rgba(0,0,0,0.12),0px_3px_0.5px_rgba(0,0,0,0.04)]"
+                data-name="_SegmentedPicker-option" id="aba-equipe-200" role="tab" tabindex="-1" type="button">
+                <span
+                  class="block whitespace-nowrap text-center leading-4 text-xs min-[360px]:text-[13px] sm:text-sm md:text-base tracking-[-0.2px] font-roboto font-normal text-white group-aria-selected/tab:font-bold group-aria-selected/tab:text-pp-palette-primary-900">Até
+                  200</span></button>
+                  <button aria-controls="plano-pro-equipe-mais-200" aria-selected="false"
+                class="group/tab flex h-full min-w-0 flex-1 items-center justify-center px-1 md:w-37.5 md:flex-none md:px-2 relative rounded-[7px] aria-selected:rounded-full aria-selected:bg-pp-palette-primary-25 aria-selected:border-[0.5px] aria-selected:border-[rgba(0,0,0,0.04)] aria-selected:border-solid aria-selected:drop-shadow-[0px_3px_4px_rgba(0,0,0,0.12),0px_3px_0.5px_rgba(0,0,0,0.04)]"
+                data-name="_SegmentedPicker-option" id="aba-equipe-mais-200" role="tab" tabindex="-1" type="button">
+                <span
+                  class="block whitespace-nowrap text-center leading-4 text-xs min-[360px]:text-[13px] sm:text-sm md:text-base tracking-[-0.2px] font-roboto font-normal text-white group-aria-selected/tab:font-bold group-aria-selected/tab:text-pp-palette-primary-900">Mais
+                  de 200</span>
+              </button>
+            </div>
+          </div>
+          <div class="mt-6 flex w-full max-w-302.5 flex-col items-stretch lg:flex-row lg:items-start"
+            data-name="plans-grid">
+            <div
+              class="bg-pp-palette-primary-25 border-2 border-pp-palette-primary-500 border-solid content-stretch drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] flex flex-[1_0_0] flex-col gap-6 items-start min-w-px p-8 relative rounded-[20px]"
+              data-name="card-base">
+              <div class="content-stretch flex flex-col gap-5 items-start relative shrink-0 w-full"
+                data-name="card-header">
+                <div class="content-stretch flex flex-wrap-reverse gap-2.5 items-start relative shrink-0 w-full">
+                  <div class="content-stretch flex flex-[1_0_auto] flex-col items-start relative">
+                    <p class="font-bold leading-7 relative shrink-0 text-pp-palette-primary-800 text-3xl w-full">
+                      Pega Plantão Pro
+                    </p>
                   </div>
                   <div
-                    class="content-stretch flex flex-col gap-5 items-start relative shrink-0 w-full lg:flex-row lg:gap-6"
-                  >
-                    <div
-                      aria-labelledby="aba-equipe-50"
-                      class="content-stretch flex flex-col gap-1 items-start relative w-full lg:w-95 lg:shrink-0"
-                      id="plano-pro-equipe-50"
-                      role="tabpanel"
-                    >
-                      <p class="font-bold leading-[26px] text-pp-palette-primary text-xl">
-                        Equipes de até 50 profissionais
+                    class="bg-pp-palette-cyan-200 content-stretch flex items-start px-6 py-2 relative rounded-full shrink-0"
+                    data-name="badge">
+                    <p
+                      class="[word-break:break-word] font-roboto font-normal leading-tight relative shrink-0 text-base text-primary-800 whitespace-nowrap">
+                      Ideal para começar
+                    </p>
+                  </div>
+                </div>
+                <div class="flex w-full flex-col gap-6" data-name="plan-details">
+                    <div aria-labelledby="aba-equipe-50"
+                      class="flex w-full flex-col gap-1 border-b border-pp-palette-primary-100 pb-5 lg:flex-row lg:items-baseline lg:gap-6"
+                      id="plano-pro-equipe-50" role="tabpanel">
+                      <p class="font-bold leading-7 text-pp-palette-primary text-xl lg:shrink-0 lg:whitespace-nowrap">
+                        Equipes de até 50 usuários
                       </p>
                       <p class="font-normal leading-5 text-pp-palette-gray-700 text-sm">
                         Implantação rápida e acompanhada: em poucos dias sua escala já roda no app e na web, com suporte
                         humano para tirar dúvidas.
                       </p>
                     </div>
-                    <div
-                      aria-labelledby="aba-equipe-100"
-                      class="content-stretch flex flex-col gap-1 items-start relative w-full lg:w-95 lg:shrink-0"
-                      hidden=""
-                      id="plano-pro-equipe-100"
-                      role="tabpanel"
-                    >
-                      <p class="font-bold leading-[26px] text-pp-palette-primary text-xl">
-                        Equipes de até 100 profissionais
+                    <div aria-labelledby="aba-equipe-100"
+                      class="flex w-full flex-col gap-1 border-b border-pp-palette-primary-100 pb-5 lg:flex-row lg:items-baseline lg:gap-6"
+                      hidden="" id="plano-pro-equipe-100" role="tabpanel">
+                      <p class="font-bold leading-7 text-pp-palette-primary text-xl lg:shrink-0 lg:whitespace-nowrap">
+                        Equipes de até 100 usuários
+                      </p>
+                      <p class="font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                        Equipes em crescimento: padronize as escalas entre setores, acompanhe trocas pelo aplicativo e relatórios prontos para fechar o mês.
+                      </p>
+                    </div>
+                    <div aria-labelledby="aba-equipe-200"
+                      class="flex w-full flex-col gap-1 border-b border-pp-palette-primary-100 pb-5 lg:flex-row lg:items-baseline lg:gap-6"
+                      hidden="" id="plano-pro-equipe-200" role="tabpanel">
+                      <p class="font-bold leading-7 text-pp-palette-primary text-xl lg:shrink-0 lg:whitespace-nowrap">
+                        Equipes de até 200 usuários
                       </p>
                       <p class="font-normal leading-5 text-pp-palette-gray-700 text-sm">
                         Organize vários setores e coordenadores com permissões por perfil, relatórios por unidade e
                         trocas de plantão sob controle.
                       </p>
                     </div>
-                    <div
-                      aria-labelledby="aba-equipe-mais-100"
-                      class="content-stretch flex flex-col gap-1 items-start relative w-full lg:w-95 lg:shrink-0"
-                      hidden=""
-                      id="plano-pro-equipe-mais-100"
-                      role="tabpanel"
-                    >
-                      <p class="font-bold leading-6 text-pp-palette-primary text-xl">
-                        Operações com mais de 100 profissionais
+                    <div aria-labelledby="aba-equipe-mais-200"
+                      class="flex w-full flex-col gap-1 border-b border-pp-palette-primary-100 pb-5 lg:flex-row lg:items-baseline lg:gap-6"
+                      hidden="" id="plano-pro-equipe-mais-200" role="tabpanel">
+                      <p class="font-bold leading-[26px] text-pp-palette-primary text-xl lg:shrink-0 lg:whitespace-nowrap">
+                        Operações com mais de 200 usuários
                       </p>
                       <p class="font-normal leading-5 text-pp-palette-gray-700 text-sm">
-                        Implantação dedicada, integração com os seus sistemas e um especialista acompanhando sua
-                        operação — de uma unidade a redes inteiras.
+                        Implantação dedicada, integração com os seus sistemas e especialistas acompanhando sua operação.
                       </p>
                     </div>
-                    <div
-                      class="content-stretch flex flex-[1_0_0] flex-col gap-4 items-start min-w-px relative"
-                      data-name="features"
-                    >
-                      <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                        <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                          <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                            <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                            <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                              <img
-                                alt=""
-                                class="absolute block inset-0 max-w-none size-full"
-                                src="/assets/icon-checkmark.svg"
-                              />
-                            </div>
-                          </div>
-                        </button>
-                        <div
-                          class="[word-break:break-word] font-normal leading-[0] relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                        >
-                          <p class="leading-4 mb-0">Gestão de escalas e profissionais</p>
-                          <p class="leading-4">via web, aplicativo Android e iOS</p>
-                        </div>
+                  <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-name="features-grid">
+                    <div class="content-stretch flex flex-[1_0_0] flex-col gap-4 items-start min-w-px relative"
+                      data-name="features">
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Gestão de escalas e profissionais via web, aplicativo Android e iOS
+                        </p>
                       </div>
-                      <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                        <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                          <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                            <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                            <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                              <img
-                                alt=""
-                                class="absolute block inset-0 max-w-none size-full"
-                                src="/assets/icon-checkmark.svg"
-                              />
-                            </div>
-                          </div>
-                        </button>
-                        <p
-                          class="[word-break:break-word] font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                        >
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
                           Mais de 40 relatórios
                         </p>
                       </div>
-                      <div class="content-stretch flex gap-3 items-center relative shrink-0 w-full" data-name="Frame">
-                        <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                          <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                            <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                            <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                              <img
-                                alt=""
-                                class="absolute block inset-0 max-w-none size-full"
-                                src="/assets/icon-checkmark.svg"
-                              />
-                            </div>
-                          </div>
-                        </button>
-                        <p
-                          class="[word-break:break-word] flex-[1_0_0] font-normal leading-4 min-w-px relative text-pp-palette-gray-700 text-sm"
-                        >
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
                           Registro de Entrada e Saída pelo aplicativo com Geolocalização
                         </p>
                       </div>
-                      <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                        <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                          <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                            <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                            <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                              <img
-                                alt=""
-                                class="absolute block inset-0 max-w-none size-full"
-                                src="/assets/icon-checkmark.svg"
-                              />
-                            </div>
-                          </div>
-                        </button>
-                        <p
-                          class="[word-break:break-word] font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                        >
-                          Modelo de escala aprimorado
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Crie, organize e replique escalas com mais agilidade
+                        </p>
+                      </div>
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Visão das escalas em tempo real
                         </p>
                       </div>
                     </div>
-                    <div
-                      class="content-stretch flex flex-[1_0_0] flex-col gap-4 items-start min-w-px relative"
-                      data-name="features"
-                    >
-                      <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                        <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                          <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                            <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                            <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                              <img
-                                alt=""
-                                class="absolute block inset-0 max-w-none size-full"
-                                src="/assets/icon-checkmark.svg"
-                              />
-                            </div>
-                          </div>
-                        </button>
-                        <div
-                          class="[word-break:break-word] font-normal leading-[0] relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                        >
-                          <p class="leading-4 mb-0">Permissões avançadas para</p>
-                          <p class="leading-4">Gestores e Coordenadores</p>
-                        </div>
-                      </div>
-                      <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                        <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                          <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                            <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                            <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                              <img
-                                alt=""
-                                class="absolute block inset-0 max-w-none size-full"
-                                src="/assets/icon-checkmark.svg"
-                              />
-                            </div>
-                          </div>
-                        </button>
-                        <p
-                          class="[word-break:break-word] font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                        >
-                          Busca personalizada
+                    <div class="content-stretch flex flex-[1_0_0] flex-col gap-4 items-start min-w-px relative"
+                      data-name="features">
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Permissões avançadas para Gestores e Coordenadores
                         </p>
                       </div>
-                      <div class="content-stretch flex gap-3 items-center relative shrink-0 w-full" data-name="Frame">
-                        <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                          <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                            <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                            <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                              <img
-                                alt=""
-                                class="absolute block inset-0 max-w-none size-full"
-                                src="/assets/icon-checkmark.svg"
-                              />
-                            </div>
-                          </div>
-                        </button>
-                        <p
-                          class="[word-break:break-word] flex-[1_0_0] font-normal leading-4 min-w-px relative text-pp-palette-gray-700 text-sm"
-                        >
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Alteração de Plantões em massa, controle total
+                        </p>
+                      </div>
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
                           Configurações avançadas de valores dos plantões
                         </p>
                       </div>
-                      <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                        <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                          <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                            <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                            <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                              <img
-                                alt=""
-                                class="absolute block inset-0 max-w-none size-full"
-                                src="/assets/icon-checkmark.svg"
-                              />
-                            </div>
-                          </div>
-                        </button>
-                        <p
-                          class="[word-break:break-word] font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                        >
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
                           Suporte humano via e-mail e chat
                         </p>
                       </div>
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Controle de Alertas e  Conflitos de Horário
+                        </p>
+                      </div>
+                    </div>
+                    <div class="content-stretch flex flex-[1_0_0] flex-col gap-4 items-start min-w-px relative"
+                      data-name="features">
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Trocas, passagens e candidaturas gerenciadas pelo aplicativo
+                        </p>
+                      </div>
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Regras e Parametrizações divididas por equipes/escalas
+                        </p>
+                      </div>
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          Integração com CFM para validação do CRM dos médicos
+                        </p>
+                      </div>
+                      <div class="flex w-full gap-3 items-start" data-name="Frame">
+                        <span class="relative block shrink-0 size-5" aria-hidden="true">
+                          <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                          <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                            <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                          </span>
+                        </span>
+                        <p class="min-w-0 flex-1 break-words font-normal leading-5 text-pp-palette-gray-700 text-sm">
+                          API para integração
+                        </p>
+                      </div>
                     </div>
                   </div>
+                </div>
 
-                </div>
-                <div
-                  class="mt-4 w-full max-w-302.5 rounded-[20px] bg-gradient-to-br from-pp-palette-primary-950 to-[#0b3a6e] p-8 text-white drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] lg:p-10"
-                  data-name="card-todos-modulos"
-                >
-                  <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
-                    <div class="flex flex-col gap-3 lg:w-80 lg:shrink-0">
-                      <div class="flex items-start">
-                        <p
-                          class="rounded-full bg-pp-palette-tertiary-500 px-2.5 py-1 font-roboto font-normal leading-tight text-base text-pp-palette-primary-900"
-                        >
-                          Pacote completo
-                        </p>
-                      </div>
-                      <div class="font-bold text-2xl">
-                        <p class="leading-7">
-                          Comece com<br>
-                          Pro + Todos os módulos
-                        </p>
-                      </div>
-                    <div class="font-medium leading-0 min-w-px relative text-pp-palette-cyan-400">
-                      <p class="mb-0 text-medium">
-                        <span class="font-normal leading-5">
-                          Sua operação 100% integrada:
-                          <br><br>
-                          Com o Plano Pro, você une escalas, Financeiro, Credenciamento e Registro de Entrada e Saída em um só fluxo.
-                          <br><br>
-                          Menos complexidade, máxima eficiência.
-                        </span>
-                      </p>
-                    </div>
-                    </div>
-                    <div class="flex flex-1 flex-col items-start gap-8">
-                      <div class="flex flex-col gap-4">
-                        <div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
-                          <div class="flex flex-col items-start gap-2">
-                            <pp-icon
-                              type="sidebar"
-                              name="modulesFinance"
-                              class="size-8 shrink-0"
-                              aria-hidden="true"
-                            ></pp-icon>
-                            <p class="font-bold leading-5 text-lg">Financeiro Avançado</p>
-                            <span class="text-sm text-white/80">
-                              Gestão Financeira Completa
-                            </span>
-                            <a
-                              class="mt-auto inline-flex self-start rounded-full border border-white/60 px-4 py-2 text-sm font-bold text-white hover:bg-white/10"
-                              href="#modulos"
-                              >Saiba mais
-                            </a>
-                          </div>
-                          <div class="flex flex-col items-start gap-2">
-                            <pp-icon
-                              type="sidebar"
-                              name="modulesAccreditance"
-                              class="size-8 shrink-0"
-                              aria-hidden="true"
-                            ></pp-icon>
-                            <p class="font-bold leading-5 text-lg">Credenciamento</p>
-                            <span class="text-sm text-white/80">
-                              Compliance e Contratos
-                            </span>
-                            <a
-                              class="mt-auto inline-flex self-start rounded-full border border-white/60 px-4 py-2 text-sm font-bold text-white hover:bg-white/10"
-                              href="#modulos"
-                              >Saiba mais
-                            </a>
-                          </div>
-                          <div class="flex flex-col items-start gap-2">
-                            <pp-icon
-                              type="sidebar"
-                              name="modulesCheckinCheckout"
-                              class="size-8 shrink-0"
-                              aria-hidden="true"
-                            ></pp-icon>
-                            <p class="font-bold leading-5 text-lg">Registro de Entrada e Saída Avançado</p>
-                            <span class="text-sm text-white/80">
-                              Auditoria e Checkin/Checkout
-                            </span>
-                            <a
-                              class="mt-auto inline-flex self-start rounded-full border border-white/60 px-4 py-2 text-sm font-bold text-white hover:bg-white/10"
-                              href="#modulos"
-                              >Saiba mais
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                      <a
-                        class="flex w-full items-start justify-center rounded-full bg-pp-palette-tertiary-500 px-6 py-4 text-pp-palette-primary-900 hover:bg-[#ffc23d]"
-                        data-name="cta"
-                        href="https://www.pegaplantao.com.br/cadastro">
-                        <span class="flex flex-col items-center text-center">
-                          <span class="font-bold leading-tight text-lg">Começar com todos os módulos</span>
-                        </span>
-                      </a>
-                    </div>
+                <a class="bg-primary content-stretch flex items-start justify-center px-6 py-4 relative rounded-full shrink-0 w-full"
+                  data-name="cta" href="https://www.pegaplantao.com.br/cadastro">
+                  <div
+                    class="[word-break:break-word] content-stretch flex flex-col items-center relative shrink-0 text-white whitespace-nowrap">
+                    <p class="font-bold text-lg relative shrink-0 text-center leading-tight">
+                      Começar com o Pro
+                    </p>
                   </div>
-                </div>
+                </a>
+
               </div>
             </div>
-            <p class="mt-15 [word-break:break-word] font-normal text-pp-palette-primary-900 text-center">
-              <span class="leading-tight text-2xl">Turbine sua gestão e</span
-              ><span class="font-bold leading-tight text-2xl"> adicione módulos personalizados</span
-              ><span class="leading-tight text-2xl"> conforme a necessidade da sua empresa.</span>
-            </p>
+          </div>
+
+          <p class="mt-15 [word-break:break-word] font-normal text-pp-palette-primary-900 text-center">
+            <span class="leading-tight text-2xl">Turbine sua gestão e</span><span
+              class="font-bold leading-tight text-2xl"> adicione módulos personalizados</span><span
+              class="leading-tight text-2xl"> conforme a necessidade da sua empresa.</span>
+          </p>
+
+          <div
+            class="mt-7.5 flex w-full max-w-302.5 scroll-mt-24 flex-col items-center gap-7.5 lg:flex-row lg:items-stretch"
+            id="modulos">
             <div
-              class="mt-7.5 flex w-full max-w-302.5 scroll-mt-24 flex-col items-center gap-7.5 lg:flex-row lg:items-stretch"
-              id="modulos"
-            >
-              <div
-                class="bg-[rgba(255,255,255,0.85)] content-stretch drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] flex flex-col gap-6 items-start p-8 relative rounded-[20px] w-full max-w-[383.333px] lg:max-w-none lg:flex-1 lg:min-h-[509px]"
-                data-name="card-financeiro"
-              >
-                <div
-                  class="content-stretch flex flex-[1_0_0] flex-col gap-3 items-start min-h-px relative w-full"
-                  data-name="card-header"
-                >
-                  <div
-                    class="bg-pp-palette-secondary-50 content-stretch flex items-start px-2.5 py-1 relative rounded-full shrink-0"
-                    data-name="badge"
-                  >
-                    <p
-                      class="[word-break:break-word] font-roboto font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-base whitespace-nowrap"
-                    >
-                      Gestão Financeira Completa
-                    </p>
-                  </div>
-                  <div class="relative shrink-0 size-7.5" data-name="icon">
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-7.5 top-1/2" data-name="icon">
-                      <img
-                        alt=""
-                        class="absolute block inset-0 max-w-none size-full"
-                        src="/assets/icon-module-finance.svg"
-                      />
-                    </div>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-bold leading-[0] relative shrink-0 text-pp-palette-tertiary-600 text-2xl whitespace-nowrap"
-                  >
-                    <p class="leading-7 mb-0">Módulo</p>
-                    <p class="leading-7">Financeiro Avançado</p>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-medium leading-[0] min-w-full relative shrink-0 text-pp-palette-tertiary-600 text-base w-[min-content]"
-                  >
-                    <p class="leading-5 mb-0">Zero dor de cabeça no fechamento</p>
-                    <p class="leading-5">da folha e repasses</p>
-                  </div>
-                  <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                    <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                      <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                        <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                        <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                          <img
-                            alt=""
-                            class="absolute block inset-0 max-w-none size-full"
-                            src="/assets/icon-checkmark.svg"
-                          />
-                        </div>
-                      </div>
-                    </button>
-                    <p
-                      class="[word-break:break-word] font-medium leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                    >
-                      Tudo do plano Pro
-                    </p>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-normal leading-[0] min-w-full relative shrink-0 text-pp-palette-secondary text-sm w-[min-content]"
-                  >
-                    <p class="leading-tight mb-0">+ Automação de remessas bancárias (CNAB 240)</p>
-                    <p class="leading-tight mb-0">+ Controle de pagamentos de plantões</p>
-                    <p class="leading-tight mb-0">+ Controle de lançamentos avulsos</p>
-                    <p class="leading-tight mb-0">+ Gestão de Bonificações</p>
-                    <p class="leading-tight">+ Gestão de Produtividade</p>
-                    <p class="leading-tight">+ Valor Bruto</p>
+              class="bg-white content-stretch drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] flex flex-col gap-6 items-start p-8 relative rounded-[20px] w-full max-w-[383.333px] lg:max-w-none lg:flex-1 lg:min-h-[509px]"
+              data-name="card-financeiro">
+              <img alt="" aria-hidden="true" src="/assets/background-module-finance.png"
+                class="pointer-events-none absolute inset-x-0 top-0 h-40 w-full rounded-t-[20px] object-cover object-[70%_center] [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
+              <div class="content-stretch flex flex-[1_0_auto] flex-col gap-3 items-start relative w-full"
+                data-name="card-header">
+                <div class="relative shrink-0 size-7.5 mt-15" data-name="icon">
+                  <div class="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-7.5 top-1/2" data-name="icon">
+                    <img alt="" class="absolute block inset-0 max-w-none size-full"
+                      src="/assets/icons/type-sidebar--icon-modulesFinance--filled-false--monochrome-false.svg" />
                   </div>
                 </div>
-                <a
-                  class="bg-[#d18e00] content-stretch flex items-start justify-center px-6 py-4 relative rounded-full shrink-0 w-full"
-                  data-name="cta"
-                  href="https://www.pegaplantao.com.br/cadastro"
-                  ><div
-                    class="[word-break:break-word] content-stretch flex flex-col items-center relative shrink-0 text-white whitespace-nowrap"
-                  >
-                    <p class="font-roboto font-normal opacity-66 relative shrink-0 text-base text-center leading-tight">
-                      Começar com
-                    </p>
-                    <p class="font-bold relative shrink-0 text-lg leading-tight">Pro + Financeiro</p>
-                  </div></a
-                >
+                <div
+                  class="[word-break:break-word] font-normal leading-[0] relative shrink-0 text-pp-palette-tertiary-600 text-2xl whitespace-nowrap">
+                  <p class="leading-7 mb-0">Módulo</p>
+                  <p class="leading-7"><b>Financeiro Avançado</b></p>
+                </div>
+                <div
+                  class="[word-break:break-word] font-medium leading-[0] min-w-full relative shrink-0 text-pp-palette-tertiary-600 text-base w-[min-content]">
+                  <p class="leading-5 mb-0">Mais controle financeiro.<br>Menos trabalho manual.</p>
+                </div>
+                <div class="content-stretch flex w-full gap-3 items-center relative shrink-0 border-t border-pp-palette-secondary-100 py-3" data-name="Frame">
+                  <h4
+                    class="[word-break:break-word] font-bold leading-tight relative shrink-0 text-pp-palette-primary-900 text-lg whitespace-nowrap">
+                    Tudo do plano Pro +
+                </h4>
+                </div>
+                <ul class="flex w-full flex-col gap-2" data-name="module-features">
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Automação de remessas bancárias via CNAB 240.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Controle e gestão dos pagamentos de plantões.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Gestão de lançamentos avulsos por profissional.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Gestão de bonificações.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Controle de produtividade.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Cálculo e acompanhamento do valor bruto.</span>
+                  </li>
+                </ul>
               </div>
-              <div
-                class="bg-[rgba(255,255,255,0.85)] content-stretch drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] flex flex-col gap-6 items-start p-8 relative rounded-[20px] w-full max-w-[383.333px] lg:max-w-none lg:flex-1 lg:min-h-[509px]"
-                data-name="card-credenciamento"
-              >
+              <a class="bg-[#d18e00] content-stretch flex items-start justify-center px-6 py-4 relative rounded-full shrink-0 w-full"
+                data-name="cta" href="https://www.pegaplantao.com.br/cadastro">
                 <div
-                  class="content-stretch flex flex-[1_0_0] flex-col gap-3 items-start min-h-px relative w-full"
-                  data-name="card-header"
-                >
-                  <div
-                    class="bg-pp-palette-secondary-50 content-stretch flex items-start px-2.5 py-1 relative rounded-full shrink-0"
-                    data-name="badge"
-                  >
-                    <p
-                      class="[word-break:break-word] font-roboto font-normal leading-tight relative shrink-0 text-pp-palette-gray-700 text-base whitespace-nowrap"
-                    >
-                      Compliance e Contratos
-                    </p>
-                  </div>
-                  <div class="relative shrink-0 size-7.5" data-name="icon">
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-7.5 top-1/2" data-name="icon">
-                      <img
-                        alt=""
-                        class="absolute block inset-0 max-w-none size-full"
-                        src="/assets/icon-module-credentialing.svg"
-                      />
-                    </div>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-bold leading-tight relative shrink-0 text-pp-palette-primary text-2xl whitespace-nowrap"
-                  >
-                    <p class="leading-7 mb-0">Módulo</p>
-                    <p class="leading-7">Credenciamento</p>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-medium leading-tight min-w-full relative shrink-0 text-pp-palette-primary text-base w-[min-content]"
-                  >
-                    <p class="leading-5 mb-0">Segurança jurídica e integração ágil</p>
-                    <p class="leading-5">de profissionais</p>
-                  </div>
-                  <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                    <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                      <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                        <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                        <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                          <img
-                            alt=""
-                            class="absolute block inset-0 max-w-none size-full"
-                            src="/assets/icon-checkmark.svg"
-                          />
-                        </div>
-                      </div>
-                    </button>
-                    <p
-                      class="[word-break:break-word] font-medium leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                    >
-                      Tudo do plano Pro
-                    </p>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-normal leading-tight min-w-full relative shrink-0 text-pp-palette-secondary text-sm w-[min-content]"
-                  >
-                    <p class="leading-tight mb-0">+ Envio de documentos pelo app do profissional</p>
-                    <p class="leading-tight mb-0">+ Esteira de aprovação</p>
-                    <p class="leading-tight mb-0">+ Integração com CFM para validação</p>
-                    <p class="leading-tight mb-0">+ Controle de vencimento com bloqueio de escala</p>
-                    <p class="leading-tight">+ Geração de contratos</p>
+                  class="[word-break:break-word] content-stretch flex flex-col items-center relative shrink-0 text-white whitespace-nowrap">
+                  <p class="font-roboto font-normal opacity-66 relative shrink-0 text-base text-center leading-tight">
+                    Começar com
+                  </p>
+                  <p class="font-bold relative shrink-0 text-lg leading-tight">Pro + Financeiro</p>
+                </div>
+              </a>
+            </div>
+            <div
+              class="bg-white content-stretch drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] flex flex-col gap-6 items-start p-8 relative rounded-[20px] w-full max-w-[383.333px] lg:max-w-none lg:flex-1 lg:min-h-[509px]"
+              data-name="card-credenciamento">
+              <img alt="" aria-hidden="true" src="/assets/background-module-credentialing.png"
+                class="pointer-events-none absolute inset-x-0 top-0 h-40 w-full rounded-t-[20px] object-cover object-[70%_center] [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
+              <div class="content-stretch flex flex-[1_0_auto] flex-col gap-3 items-start relative w-full"
+                data-name="card-header">
+                <div class="relative shrink-0 size-7.5 mt-15" data-name="icon">
+                  <div class="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-7.5 top-1/2" data-name="icon">
+                    <img alt="" class="absolute block inset-0 max-w-none size-full"
+                      src="/assets/icons/type-sidebar--icon-modulesAccreditance--filled-false--monochrome-false.svg" />
                   </div>
                 </div>
-                <a
-                  class="bg-pp-palette-primary-500 content-stretch flex items-start justify-center px-6 py-4 relative rounded-full shrink-0 w-full"
-                  data-name="cta"
-                  href="https://www.pegaplantao.com.br/cadastro"
-                  ><div
-                    class="[word-break:break-word] content-stretch flex flex-col items-center relative shrink-0 text-white whitespace-nowrap"
-                  >
-                    <p class="font-roboto font-normal opacity-66 relative shrink-0 text-base text-center leading-tight">
-                      Começar com
-                    </p>
-                    <p class="font-bold relative shrink-0 text-lg leading-tight">Pro + Credenciamento</p>
-                  </div></a
-                >
+                <div
+                  class="[word-break:break-word] font-normal leading-tight relative shrink-0 text-pp-palette-primary text-2xl whitespace-nowrap">
+                  <p class="leading-7 mb-0">Módulo</p>
+                  <p class="leading-7"><b>Credenciamento</b></p>
+                </div>
+                <div
+                  class="[word-break:break-word] font-medium leading-tight min-w-full relative shrink-0 text-pp-palette-primary text-base w-[min-content]">
+                  <p class="leading-5 mb-0">Segurança jurídica e integração<br>ágil de profissionais.</p>
+                </div>
+                <div class="content-stretch flex w-full gap-3 items-center relative shrink-0 border-t border-pp-palette-secondary-100 py-3" data-name="Frame">
+                  <h4
+                    class="[word-break:break-word] font-bold leading-tight relative shrink-0 text-pp-palette-primary-900 text-lg whitespace-nowrap">
+                    Tudo do plano Pro +
+                </h4>
+                </div>
+                <ul class="flex w-full flex-col gap-2" data-name="module-features">
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Cadastro e gestão de documentos exigidos pela empresa e por setor.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Envio de documentos diretamente pelo aplicativo do profissional.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Esteira de aprovação e validação documental.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Controle e alertas de vencimento de documentos.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Bloqueio inteligente da atuação em escalas para profissionais com pendências.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Geração de contratos e formulários personalizados.</span>
+                  </li>
+                </ul>
               </div>
-              <div
-                class="bg-[rgba(255,255,255,0.85)] content-stretch drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] flex flex-col gap-6 items-start p-8 relative rounded-[20px] w-full max-w-[383.333px] lg:max-w-none lg:flex-1 lg:min-h-[509px]"
-                data-name="card-checkin"
-              >
+              <a class="bg-pp-palette-primary-500 content-stretch flex items-start justify-center px-6 py-4 relative rounded-full shrink-0 w-full"
+                data-name="cta" href="https://www.pegaplantao.com.br/cadastro">
                 <div
-                  class="content-stretch flex flex-[1_0_0] flex-col gap-3 items-start min-h-px relative w-full"
-                  data-name="card-header"
-                >
-                  <div
-                    class="bg-pp-palette-secondary-50 content-stretch flex items-start px-2.5 py-1 relative rounded-full shrink-0"
-                    data-name="badge"
-                  >
-                    <p
-                      class="[word-break:break-word] font-roboto font-normal relative shrink-0 text-pp-palette-gray-700 text-base whitespace-nowrap leading-tight"
-                    >
-                      Auditoria e Checkin/Checkout
-                    </p>
-                  </div>
-                  <div class="relative shrink-0 size-7.5" data-name="icon">
-                    <div class="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-7.5 top-1/2" data-name="icon">
-                      <img
-                        alt=""
-                        class="absolute block inset-0 max-w-none size-full"
-                        src="/assets/icon-module-checkin.svg"
-                      />
-                    </div>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-bold leading-tight relative shrink-0 text-pp-palette-primary-900 text-2xl whitespace-nowrap"
-                  >
-                    <p class="leading-7 mb-0">Módulo</p>
-                    <p class="leading-7 mb-0">Registro de Entrada e Saída</p>
-                    <p class="leading-7">Avançado</p>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-medium leading-tight min-w-full relative shrink-0 text-pp-palette-primary-900 text-base w-[min-content]"
-                  >
-                    <p class="leading-5 mb-0">Adeus às fraudes de ponto com</p>
-                    <p class="leading-5">biometria facial e Liveness</p>
-                  </div>
-                  <div class="content-stretch flex gap-3 items-center relative shrink-0" data-name="Frame">
-                    <button class="block cursor-pointer relative shrink-0 size-5" id="node-1_58">
-                      <div class="absolute inset-0 contents" data-name="checkbox" id="node-1_59">
-                        <div class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></div>
-                        <div class="absolute inset-[29.17%_19.93%_25.39%_16.67%]" data-name="Vector">
-                          <img
-                            alt=""
-                            class="absolute block inset-0 max-w-none size-full"
-                            src="/assets/icon-checkmark.svg"
-                          />
-                        </div>
-                      </div>
-                    </button>
-                    <p
-                      class="[word-break:break-word] font-medium leading-tight relative shrink-0 text-pp-palette-gray-700 text-sm whitespace-nowrap"
-                    >
-                      Tudo do plano Pro
-                    </p>
-                  </div>
-                  <div
-                    class="[word-break:break-word] font-normal leading-tight min-w-full relative shrink-0 text-pp-palette-secondary text-sm w-[min-content]"
-                  >
-                    <p class="leading-tight mb-0">+ Presença real da equipe médica</p>
-                    <p class="leading-tight mb-0">+ Checkin/checkout Facial pelo aplicativo</p>
-                    <p class="leading-tight mb-0">(ou) Facial pelo dispositivo instalado na unidade</p>
-                    <p class="leading-tight mb-0">+ Prova de vida anti-fraude</p>
-                    <p class="leading-tight">+ Relatórios auditáveis em tempo real</p>
+                  class="[word-break:break-word] content-stretch flex flex-col items-center relative shrink-0 text-white whitespace-nowrap">
+                  <p class="font-roboto font-normal opacity-66 relative shrink-0 text-base text-center leading-tight">
+                    Começar com
+                  </p>
+                  <p class="font-bold relative shrink-0 text-lg leading-tight">Pro + Credenciamento</p>
+                </div>
+              </a>
+            </div>
+            <div
+              class="bg-white content-stretch drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] flex flex-col gap-6 items-start p-8 relative rounded-[20px] w-full max-w-[383.333px] lg:max-w-none lg:flex-1 lg:min-h-[509px]"
+              data-name="card-checkin">
+              <img alt="" aria-hidden="true" src="/assets/background-module-checkin.png"
+                class="pointer-events-none absolute inset-x-0 top-0 h-40 w-full rounded-t-[20px] object-cover object-[70%_center] [mask-image:linear-gradient(to_bottom,black_50%,transparent)]" />
+              <div class="content-stretch flex flex-[1_0_auto] flex-col gap-3 items-start relative w-full"
+                data-name="card-header">
+                <div class="relative shrink-0 size-7.5 mt-15" data-name="icon">
+                  <div class="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-7.5 top-1/2" data-name="icon">
+                    <img alt="" class="absolute block inset-0 max-w-none size-full"
+                      src="/assets/icons/type-sidebar--icon-modulesCheckinCheckout--filled-false--monochrome-false.svg" />
                   </div>
                 </div>
-                <a
-                  class="bg-pp-palette-primary-950 content-stretch flex items-start justify-center px-6 py-4 relative rounded-full shrink-0 w-full"
-                  data-name="cta"
-                  href="https://www.pegaplantao.com.br/cadastro"
-                  ><div
-                    class="[word-break:break-word] content-stretch flex flex-col items-center relative shrink-0 text-white whitespace-nowrap"
-                  >
-                    <p class="font-roboto font-normal opacity-66 relative shrink-0 text-base text-center leading-tight">
-                      Começar com
-                    </p>
-                    <p class="font-bold relative shrink-0 text-lg leading-tight">Pro + Entrada e Saída</p>
-                  </div></a
-                >
+                <div
+                  class="[word-break:break-word] font-normal leading-tight relative shrink-0 text-pp-palette-primary-900 text-2xl whitespace-nowrap">
+                  <p class="leading-7 mb-0">Módulo <b>Registro de</b></p>
+                  <p class="leading-7"><b>Entrada e Saída Avançado</b></p>
+                </div>
+                <div
+                  class="[word-break:break-word] font-medium leading-tight min-w-full relative shrink-0 text-pp-palette-primary-900 text-base w-[min-content]">
+                  <p class="leading-5 mb-0">Adeus às fraudes de ponto com<br>biometria facial e prova de vida.</p>
+                </div>
+                <div class="content-stretch flex w-full gap-3 items-center relative shrink-0 border-t border-pp-palette-secondary-100 py-3" data-name="Frame">
+                  <h4
+                    class="[word-break:break-word] font-bold leading-tight relative shrink-0 text-pp-palette-primary-900 text-lg whitespace-nowrap">
+                    Tudo do plano Pro +
+                </h4>
+                </div>
+                <ul class="flex w-full flex-col gap-2" data-name="module-features">
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Garantia da prestação de serviço.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Biometria Facial diretamente no dispositivo do profissional.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Biometria Facial no tablet ou totem disponibilizado na unidade.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Prova de vida (Liveness Detection) durante os registros.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Fluxo de justificativas para registros de entrada e saída.</span>
+                  </li>
+                  <li class="flex gap-3 items-start">
+                    <span class="relative mt-px block shrink-0 size-5" aria-hidden="true">
+                      <span class="absolute bg-pp-palette-green-500 inset-0 rounded-sm"></span>
+                      <span class="absolute inset-[29.17%_19.93%_25.39%_16.67%]">
+                        <img alt="" class="absolute block inset-0 max-w-none size-full" src="/assets/icon-checkmark.svg" />
+                      </span>
+                    </span>
+                    <span class="font-normal leading-5 text-pp-palette-gray-700 text-sm">Mecanismos avançados de prevenção a fraudes.</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="bg-pp-palette-primary-950 content-stretch flex items-start justify-center px-6 py-4 relative rounded-full shrink-0 w-full"
+                data-name="cta" href="https://www.pegaplantao.com.br/cadastro">
+                <div
+                  class="[word-break:break-word] content-stretch flex flex-col items-center relative shrink-0 text-white whitespace-nowrap">
+                  <p class="font-roboto font-normal opacity-66 relative shrink-0 text-base text-center leading-tight">
+                    Começar com
+                  </p>
+                  <p class="font-bold relative shrink-0 text-lg leading-tight">Pro + Entrada e Saída</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== Pacote completo: Pro + todos os módulos ===== -->
+      <section class="scroll-mt-24 bg-white px-4 pb-16" id="pacote-completo">
+        <div class="mx-auto flex w-full max-w-302.5 justify-center">
+          <div
+            class="w-full max-w-302.5 rounded-[20px] bg-gradient-to-br from-pp-palette-primary-950 to-[#0b3a6e] p-8 text-white drop-shadow-[2px_1px_10px_rgba(0,0,0,0.07)] lg:p-10"
+            data-name="card-todos-modulos">
+            <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+              <div class="flex flex-col gap-3 lg:w-80 lg:shrink-0">
+                <div class="flex items-start">
+                  <p
+                    class="rounded-full bg-white/15 px-2.5 py-1 font-roboto font-normal leading-tight text-base text-white">
+                    Pacote completo
+                  </p>
+                </div>
+                <div class="font-normal text-2xl">
+                  <p class="leading-7">
+                    Comece com<br>
+                    <b>Pro + Todos os módulos</b>
+                  </p>
+                </div>
+                <div class="font-medium leading-0 min-w-px relative text-pp-palette-cyan-400">
+                  <p class="mb-0 text-medium">
+                    <span class="font-normal leading-5">
+                      Gerencie Escalas, Controle Financeiro, Credenciamento e Registro de Entrada e Saída em
+                      um só fluxo.
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col items-start gap-8">
+                <div class="flex flex-col gap-4">
+                  <div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div class="flex flex-col items-start gap-2">
+                      <pp-icon type="sidebar" name="modulesFinance" class="size-8 shrink-0"
+                        aria-hidden="true"></pp-icon>
+                        Tudo do Pro 
+                      <p class="font-bold leading-5 text-lg">+ Financeiro Avançado</p>
+                    </div>
+                    <div class="flex flex-col items-start gap-2">
+                      <pp-icon type="sidebar" name="modulesAccreditance" class="size-8 shrink-0"
+                        aria-hidden="true"></pp-icon>
+                        Tudo do Pro 
+                      <p class="font-bold leading-5 text-lg">+ Credenciamento</p>
+                    </div>
+                    <div class="flex flex-col items-start gap-2">
+                      <pp-icon type="sidebar" name="modulesCheckinCheckout" class="size-8 shrink-0"
+                        aria-hidden="true"></pp-icon>
+                        Tudo do Pro 
+                      <p class="font-bold leading-5 text-lg">+ Entrada e Saída Avançado</p>
+                    </div>
+                  </div>
+                </div>
+                <a class="flex w-full items-start justify-center rounded-full bg-tertiary-500 px-6 py-4 text-primary-900 hover:bg-tertiary-600"
+                  data-name="cta" href="https://www.pegaplantao.com.br/cadastro">
+                  <span class="flex flex-col items-center text-center">
+                    <span class="font-bold leading-tight text-lg">Começar com todos os módulos</span>
+                  </span>
+                </a>
               </div>
             </div>
           </div>
         </div>
-        <!-- ===== Teste grátis ===== -->
-        <section class="relative">
-          <div
-            class="absolute inset-x-0 bottom-0 top-0 overflow-hidden bg-pp-palette-primary-500 lg:bottom-16.5 lg:top-8.5"
-            style="
+      </section>
+      <!-- ===== Teste grátis ===== -->
+      <section class="relative">
+        <div
+          class="absolute inset-x-0 bottom-0 top-0 overflow-hidden bg-pp-palette-primary-500 lg:bottom-16.5 lg:top-8.5"
+          style="
               mask-image: url(&quot;/assets/mask-free-trial-banner.svg&quot;);
               mask-size: 100% 100%;
               mask-repeat: no-repeat;
               mask-position: 0 0;
-            "
-          >
-            <img
-              alt=""
-              class="pointer-events-none absolute inset-0 size-full max-w-none object-cover opacity-80 mix-blend-luminosity"
-              src="/assets/background-free-trial-hospital.png"
-            />
-            <div
-              class="absolute inset-0 opacity-60 mix-blend-multiply"
-              style="
+            ">
+          <img alt=""
+            class="pointer-events-none absolute inset-0 size-full max-w-none object-cover opacity-80 mix-blend-luminosity"
+            src="/assets/background-free-trial-hospital.png" />
+          <div class="absolute inset-0 opacity-60 mix-blend-multiply" style="
                 background-image: linear-gradient(
                   245.4deg,
                   rgb(22, 120, 220) 13.225%,
                   rgb(68, 113, 214) 54.42%,
                   rgb(75, 147, 112) 94.589%
                 );
-              "
-            ></div>
-          </div>
+              "></div>
+        </div>
+        <div
+          class="relative mx-auto flex max-w-300 flex-col items-center gap-8 px-4 text-center lg:min-h-100 lg:flex-row lg:py-0 lg:text-left xl:px-0">
           <div
-            class="relative mx-auto flex max-w-300 flex-col items-center gap-8 px-4 text-center lg:min-h-100 lg:flex-row lg:py-0 lg:text-left xl:px-0"
-          >
-            <div
-              class="font-normal relative mb-14 z-10 text-white tracking-[-0.8px] lg:w-[222px] lg:shrink-0 lg:whitespace-nowrap"
-            >
-              <p class="text-4xl leading-[58px] sm:text-[50px]">Vamos fazer um</p>
-              <p class="text-5xl leading-[58px] sm:text-6xl"><span class="font-bold text-white">teste grátis</span>?</p>
-            </div>
-            <div class="relative hidden h-100 w-[634px] shrink-0 overflow-hidden lg:block">
-              <img
-                alt="Escala no tablet"
-                class="pointer-events-none absolute left-[-11%] top-[-11.3%] h-[116.38%] w-[130.36%] max-w-none"
-                src="/assets/mockup-tablet-schedule.png"
-              />
-            </div>
-            <div class="relative mb-10 z-10 flex flex-col items-center gap-7.5 lg:flex-1">
-              <p class="font-bold text-2xl leading-[26px] tracking-[-0.3px] text-white lg:text-center">
-                <span class="font-normal">Nós podemos melhorar a</span><br />gestão da sua equipe ;)
-              </p>
-              <button
-                class="flex items-center justify-center gap-[5px] rounded-full border border-[#d18e00] bg-pp-palette-tertiary-500 px-2.5 py-2 text-center text-pp-palette-gray-700 h-12.5 w-71"
-                type="button"
-              >
-                <span class="font-bold text-base">EXPERIMENTE</span><span> POR 30 DIAS</span>
-              </button>
-            </div>
+            class="font-normal relative mb-14 z-10 text-white tracking-[-0.8px] lg:w-[222px] lg:shrink-0 lg:whitespace-nowrap">
+            <p class="text-4xl leading-[58px] sm:text-[50px]">Vamos fazer um</p>
+            <p class="text-5xl leading-[58px] sm:text-6xl"><span class="font-bold text-white">teste grátis</span>?</p>
           </div>
-        </section>
-        <!-- ===== Depoimentos ===== -->
-        <section class="relative overflow-hidden bg-white">
-          <div class="relative mx-auto max-w-300 px-4 pt-10 xl:px-0">
-            <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-0">
-              <div class="flex flex-col lg:w-[1120px] lg:shrink-0">
-                <h2 class="font-normal text-3xl tracking-[-0.8px] text-pp-palette-primary sm:text-4xl lg:mt-8">
-                  Os <span class="font-bold">profissionais</span> andam comentando...
-                </h2>
+          <div class="relative hidden h-100 w-[634px] shrink-0 overflow-hidden lg:block">
+            <img alt="Escala no tablet"
+              class="pointer-events-none absolute left-[-11%] top-[-11.3%] h-[116.38%] w-[130.36%] max-w-none"
+              src="/assets/mockup-tablet-schedule.png" />
+          </div>
+          <div class="relative mb-10 z-10 flex flex-col items-center gap-7.5 lg:flex-1">
+            <p class="font-bold text-2xl leading-[26px] tracking-[-0.3px] text-white lg:text-center">
+              <span class="font-normal">Nós podemos melhorar a</span><br />gestão da sua equipe ;)
+            </p>
+            <button
+              class="flex items-center justify-center gap-[5px] rounded-full border border-[#d18e00] bg-pp-palette-tertiary-500 px-2.5 py-2 text-center text-pp-palette-gray-700 h-12.5 w-71"
+              type="button">
+              <span class="font-bold text-base">EXPERIMENTE</span><span> POR 30 DIAS</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- ===== Depoimentos ===== -->
+      <section class="relative overflow-hidden bg-white">
+        <div class="relative mx-auto max-w-300 px-4 pt-10 xl:px-0">
+          <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-0">
+            <div class="flex flex-col lg:w-[1120px] lg:shrink-0">
+              <h2 class="font-normal text-3xl tracking-[-0.8px] text-pp-palette-primary sm:text-4xl lg:mt-8">
+                Os <span class="font-bold">profissionais</span> andam comentando...
+              </h2>
+              <div aria-label="Depoimentos de profissionais" aria-roledescription="carrossel"
+                class="relative mt-8 w-full lg:max-w-[800px]" data-reviews="" role="region">
                 <div
-                  aria-label="Depoimentos de profissionais"
-                  aria-roledescription="carrossel"
-                  class="relative mt-8 w-full lg:max-w-[800px]"
-                  data-reviews=""
-                  role="region"
-                >
-                  <div
-                    class="flex snap-x snap-mandatory gap-5 overflow-x-auto pr-[15vw] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden lg:pr-[250px]"
-                    data-reviews-track=""
-                  >
-                    <div class="w-[min(550px,85vw)] shrink-0 snap-start" data-review-card="true">
-                      <div
-                        class="flex w-full flex-col gap-2.5 overflow-hidden rounded-[20px] bg-pp-palette-secondary-50 p-7.5 lg:h-57.5 min-h-[230px]"
-                      >
-                        <p class="font-bold text-2xl tracking-[-0.3px] text-pp-palette-primary">Indispensável</p>
-                        <p class="font-medium text-sm text-pp-palette-gray">
-                          Aplicativo excelente! Organização, seriedade, muito fácil e seguro para o médico se manter
-                          informado e cumprir com seus compromissos. Nos ajuda a responsabilizarnos com os plantões,
-                          facilitando a interação com os colegas e também assumir plantões anunciados. Utilizo desde
-                          2023 e tem sido um instrumento indispensável em meu trabalho. PARABÉNS! NOTA 10!
-                        </p>
-                        <p class="font-bold text-base leading-[26px] tracking-[-0.2px] text-pp-palette-primary">
-                          - Alicia Gell (Médica)
-                        </p>
-                      </div>
-                    </div>
-                    <div class="w-[min(550px,85vw)] shrink-0 snap-start" data-review-card="true">
-                      <div
-                        class="flex w-full flex-col gap-2.5 overflow-hidden rounded-[20px] bg-pp-palette-secondary-50 p-7.5 lg:h-57.5 min-h-[230px]"
-                      >
-                        <p class="font-bold text-2xl tracking-[-0.3px] text-pp-palette-primary">
-                          Otimiza o nosso tempo
-                        </p>
-                        <p class="font-medium text-sm text-pp-palette-gray">
-                          Extremamente eficiente e necessário para a organização das escalas. A praticidade na
-                          visualização e troca de plantões traz mais autonomia ao profissional, contribuindo para a
-                          segurança e continuidade da assistência. A transparência nas informações e a facilidade de uso
-                          tornam o processo muito mais ágil, otimizando o tempo, algo tão valioso na nossa rotina.
-                        </p>
-                        <p class="font-bold text-base leading-[26px] tracking-[-0.2px] text-pp-palette-primary">
-                          - Jacqueline Miguez (Médica)
-                        </p>
-                      </div>
-                    </div>
-                    <div class="w-[min(550px,85vw)] shrink-0 snap-start" data-review-card="true">
-                      <div
-                        class="flex w-full flex-col gap-2.5 overflow-hidden rounded-[20px] bg-pp-palette-secondary-50 p-7.5 lg:h-57.5 min-h-[230px]"
-                      >
-                        <p class="font-bold text-2xl tracking-[-0.3px] text-pp-palette-primary">
-                          Mais praticidade no dia a dia
-                        </p>
-                        <p class="font-medium text-sm text-pp-palette-gray">
-                          Consigo acompanhar minha escala e organizar meus plantões com muito mais facilidade. O
-                          aplicativo é simples de usar e ajuda bastante na comunicação com a equipe. Recomendo para quem
-                          busca mais praticidade na rotina.
-                        </p>
-                        <p class="font-bold text-base leading-[26px] tracking-[-0.2px] text-pp-palette-primary">
-                          - Mariana Costa (Médica)
-                        </p>
-                      </div>
+                  class="flex snap-x snap-mandatory gap-5 overflow-x-auto pr-[15vw] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden lg:pr-[250px]"
+                  data-reviews-track="">
+                  <div class="w-[min(550px,85vw)] shrink-0 snap-start" data-review-card="true">
+                    <div
+                      class="flex w-full flex-col gap-2.5 overflow-hidden rounded-[20px] bg-pp-palette-secondary-50 p-7.5 lg:h-57.5 min-h-[230px]">
+                      <p class="font-bold text-2xl tracking-[-0.3px] text-pp-palette-primary">Indispensável</p>
+                      <p class="font-medium text-sm text-pp-palette-gray">
+                        Aplicativo excelente! Organização, seriedade, muito fácil e seguro para o médico se manter
+                        informado e cumprir com seus compromissos. Nos ajuda a responsabilizarnos com os plantões,
+                        facilitando a interação com os colegas e também assumir plantões anunciados. Utilizo desde
+                        2023 e tem sido um instrumento indispensável em meu trabalho. PARABÉNS! NOTA 10!
+                      </p>
+                      <p class="font-bold text-base leading-[26px] tracking-[-0.2px] text-pp-palette-primary">
+                        - Alicia Gell (Médica)
+                      </p>
                     </div>
                   </div>
-                  <div
-                    class="pointer-events-none absolute inset-y-0 right-0 z-10 w-80 bg-gradient-to-l from-white/100 to-transparent"
-                  ></div>
-                  <button
-                    aria-label="Próximo depoimento: Otimiza o nosso tempo"
-                    class="absolute right-0 top-1/2 z-20 flex h-12 w-10 -translate-y-1/2 items-center justify-center"
-                    data-reviews-next=""
-                    type="button"
-                  >
-                    <img
-                      alt=""
-                      class="block h-10 w-[21px] max-w-none -scale-x-100"
-                      src="/assets/icon-arrow-right.svg"
-                    />
-                  </button>
+                  <div class="w-[min(550px,85vw)] shrink-0 snap-start" data-review-card="true">
+                    <div
+                      class="flex w-full flex-col gap-2.5 overflow-hidden rounded-[20px] bg-pp-palette-secondary-50 p-7.5 lg:h-57.5 min-h-[230px]">
+                      <p class="font-bold text-2xl tracking-[-0.3px] text-pp-palette-primary">
+                        Otimiza o nosso tempo
+                      </p>
+                      <p class="font-medium text-sm text-pp-palette-gray">
+                        Extremamente eficiente e necessário para a organização das escalas. A praticidade na
+                        visualização e troca de plantões traz mais autonomia ao profissional, contribuindo para a
+                        segurança e continuidade da assistência. A transparência nas informações e a facilidade de uso
+                        tornam o processo muito mais ágil, otimizando o tempo, algo tão valioso na nossa rotina.
+                      </p>
+                      <p class="font-bold text-base leading-[26px] tracking-[-0.2px] text-pp-palette-primary">
+                        - Jacqueline Miguez (Médica)
+                      </p>
+                    </div>
+                  </div>
+                  <div class="w-[min(550px,85vw)] shrink-0 snap-start" data-review-card="true">
+                    <div
+                      class="flex w-full flex-col gap-2.5 overflow-hidden rounded-[20px] bg-pp-palette-secondary-50 p-7.5 lg:h-57.5 min-h-[230px]">
+                      <p class="font-bold text-2xl tracking-[-0.3px] text-pp-palette-primary">
+                        Mais praticidade no dia a dia
+                      </p>
+                      <p class="font-medium text-sm text-pp-palette-gray">
+                        Consigo acompanhar minha escala e organizar meus plantões com muito mais facilidade. O
+                        aplicativo é simples de usar e ajuda bastante na comunicação com a equipe. Recomendo para quem
+                        busca mais praticidade na rotina.
+                      </p>
+                      <p class="font-bold text-base leading-[26px] tracking-[-0.2px] text-pp-palette-primary">
+                        - Mariana Costa (Médica)
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <h2 class="font-normal mt-[46px] text-3xl tracking-[-0.8px] text-pp-palette-primary sm:text-4xl">
-                  Por quê as <span class="font-bold">empresas</span> escolhem o Pega Plantão?
-                </h2>
+                <div
+                  class="pointer-events-none absolute inset-y-0 right-0 z-10 w-80 bg-gradient-to-l from-white/100 to-transparent">
+                </div>
+                <button aria-label="Próximo depoimento: Otimiza o nosso tempo"
+                  class="absolute right-0 top-1/2 z-20 flex h-12 w-10 -translate-y-1/2 items-center justify-center"
+                  data-reviews-next="" type="button">
+                  <img alt="" class="block h-10 w-[21px] max-w-none -scale-x-100" src="/assets/icon-arrow-right.svg" />
+                </button>
               </div>
-              <div
-                class="relative z-10 flex w-full flex-col items-center overflow-hidden rounded-[20px] bg-white pt-[21px] shadow-[19px_35px_88px_0px_rgba(34,142,154,0.25)] lg:-ml-64 lg:h-105 lg:w-[335px] lg:shrink-0"
-              >
-                <p class="font-normal text-[32px] leading-[42px] tracking-[-0.8px] text-pp-palette-primary">
-                  <span class="font-bold">300mil</span
-                  ><span class="font-bold text-pp-palette-tertiary">+</span> downloads
-                </p>
-                <p
-                  class="font-normal mt-1 text-center text-[22px] leading-[26px] tracking-[-0.3px] text-pp-palette-secondary"
-                >
-                  o app mais utilizado e<br />com a melhor nota!
-                </p>
-                <img
-                  alt=""
-                  class="mt-[35px] block h-[145.948px] w-60 max-w-none"
-                  src="/assets/artwork-app-rating.svg"
-                />
-                <p class="font-bold mt-1.5 text-sm leading-[42px] tracking-[8px] text-pp-palette-primary">
-                  BAIXE AGORA
-                </p>
-                <div class="mt-6 flex w-full gap-px lg:mt-auto">
-                  <button
-                    class="flex h-12.5 flex-[1.3] items-center justify-center gap-2.5 bg-pp-palette-primary-500 text-lg text-white"
-                    type="button"
-                  >
-                    <img alt="" class="block h-5 max-w-none" src="/assets/logo-android.svg" />Android</button
-                  ><button
-                    class="flex h-12.5 flex-1 items-center justify-center gap-2.5 bg-pp-palette-primary text-lg text-white"
-                    type="button"
-                  >
-                    <img alt="" class="block h-5 max-w-none" src="/assets/logo-apple.svg" />iOS
-                  </button>
-                </div>
+              <h2 class="font-normal mt-[46px] text-3xl tracking-[-0.8px] text-pp-palette-primary sm:text-4xl">
+                Por quê as <span class="font-bold">empresas</span> escolhem o Pega Plantão?
+              </h2>
+            </div>
+            <div
+              class="relative z-10 flex w-full flex-col items-center overflow-hidden rounded-[20px] bg-white pt-[21px] shadow-[19px_35px_88px_0px_rgba(34,142,154,0.25)] lg:-ml-64 lg:h-105 lg:w-[335px] lg:shrink-0">
+              <p class="font-normal text-[32px] leading-[42px] tracking-[-0.8px] text-pp-palette-primary">
+                <span class="font-bold">300mil</span><span class="font-bold text-pp-palette-tertiary">+</span> downloads
+              </p>
+              <p
+                class="font-normal mt-1 text-center text-[22px] leading-[26px] tracking-[-0.3px] text-pp-palette-secondary">
+                o app mais utilizado e<br />com a melhor nota!
+              </p>
+              <img alt="" class="mt-[35px] block h-[145.948px] w-60 max-w-none" src="/assets/artwork-app-rating.svg" />
+              <p class="font-bold mt-1.5 text-sm leading-[42px] tracking-[8px] text-pp-palette-primary">
+                BAIXE AGORA
+              </p>
+              <div class="mt-6 flex w-full gap-px lg:mt-auto">
+                <button
+                  class="flex h-12.5 flex-[1.3] items-center justify-center gap-2.5 bg-pp-palette-primary-500 text-lg text-white"
+                  type="button">
+                  <img alt="" class="block h-5 max-w-none" src="/assets/logo-android.svg" />Android</button><button
+                  class="flex h-12.5 flex-1 items-center justify-center gap-2.5 bg-pp-palette-primary text-lg text-white"
+                  type="button">
+                  <img alt="" class="block h-5 max-w-none" src="/assets/logo-apple.svg" />iOS
+                </button>
               </div>
             </div>
           </div>
-          <div class="relative mt-8 overflow-hidden">
-            <div class="absolute inset-0 bg-[#ffcb59]"></div>
-            <div
-              class="absolute left-[calc(50%-11px)] top-0 hidden h-full w-[727px] opacity-75 mix-blend-multiply lg:block"
-            >
-              <img
-                alt=""
-                class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
-                src="/assets/background-doctor-testimonial.jpg"
-              />
-            </div>
-            <div
-              class="absolute inset-0"
-              style="
+        </div>
+        <div class="relative mt-8 overflow-hidden">
+          <div class="absolute inset-0 bg-[#ffcb59]"></div>
+          <div
+            class="absolute left-[calc(50%-11px)] top-0 hidden h-full w-[727px] opacity-75 mix-blend-multiply lg:block">
+            <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover"
+              src="/assets/background-doctor-testimonial.jpg" />
+          </div>
+          <div class="absolute inset-0" style="
                 background-image: url(&quot;data:image/svg+xml;utf8,&lt;svg viewBox='0 0 1920 440' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'&gt;&lt;rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/&gt;&lt;defs&gt;&lt;radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-1.45 23.1 -100.8 -6.3273 1207 203.5)'&gt;&lt;stop stop-color='rgba(255,203,89,0)' offset='0'/&gt;&lt;stop stop-color='rgba(255,203,89,1)' offset='1'/&gt;&lt;/radialGradient&gt;&lt;/defs&gt;&lt;/svg&gt;&quot;);
                 background-size: 100% 100%;
-              "
-            ></div>
-            <div
-              class="absolute inset-0"
-              style="
+              "></div>
+          <div class="absolute inset-0" style="
                 background-image: linear-gradient(93.8deg, rgba(255, 203, 89, 0) 82.193%, rgb(255, 203, 89) 86.804%);
-              "
-            ></div>
-            <div
-              class="absolute inset-0"
-              style="
+              "></div>
+          <div class="absolute inset-0" style="
                 background-image: linear-gradient(
                   268.2deg,
                   rgba(255, 203, 89, 0) 33.037%,
                   rgba(252, 179, 21, 0) 33.037%,
                   rgb(255, 203, 89) 50.612%
                 );
-              "
-            ></div>
-            <div class="absolute inset-0 opacity-33 mix-blend-multiply">
-              <img
-                alt=""
-                class="pointer-events-none absolute inset-0 size-full max-w-none object-cover object-[50%_70%]"
-                src="/assets/background-hospital-interior.jpg"
-              />
-            </div>
-            <img
-              alt=""
-              class="pointer-events-none absolute left-[calc(50%+349px)] top-25 hidden size-50 max-w-none lg:block"
-              src="/assets/decoration-reviews-grid.svg"
-            />
-            <div class="relative">
-              <div class="absolute inset-y-0 left-0 w-full bg-pp-palette-secondary-50 lg:w-[calc(50%+225px)]"></div>
-              <div
-                aria-label="Depoimentos de empresas"
-                aria-roledescription="carrossel"
-                class="relative mx-auto flex max-w-300 gap-10 px-4 py-14 xl:px-0"
-                data-companies=""
-                role="region"
-              >
-                <div class="hidden w-25 shrink-0 flex-col justify-between sm:flex">
-                  <img alt="" class="block w-25 max-w-none" src="/assets/icon-quote.svg" />
-                  <div class="flex items-center gap-6">
-                    <button
-                      aria-label="Depoimento anterior"
-                      class="flex h-10 w-10 items-center justify-center"
-                      data-company-prev=""
-                      type="button"
-                    >
-                      <img alt="" class="block h-10 w-[21px] max-w-none" src="/assets/icon-arrow-right.svg" /></button
-                    ><button
-                      aria-label="Próximo depoimento"
-                      class="flex h-10 w-10 items-center justify-center"
-                      data-company-next=""
-                      type="button"
-                    >
-                      <img
-                        alt=""
-                        class="block h-10 w-[21px] max-w-none -scale-x-100"
-                        src="/assets/icon-arrow-right.svg"
-                      />
-                    </button>
+              "></div>
+          <div class="absolute inset-0 opacity-33 mix-blend-multiply">
+            <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover object-[50%_70%]"
+              src="/assets/background-hospital-interior.jpg" />
+          </div>
+          <img alt=""
+            class="pointer-events-none absolute left-[calc(50%+349px)] top-25 hidden size-50 max-w-none lg:block"
+            src="/assets/decoration-reviews-grid.svg" />
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 w-full bg-pp-palette-secondary-50 lg:w-[calc(50%+225px)]"></div>
+            <div aria-label="Depoimentos de empresas" aria-roledescription="carrossel"
+              class="relative mx-auto flex max-w-300 gap-10 px-4 py-14 xl:px-0" data-companies="" role="region">
+              <div class="hidden w-25 shrink-0 flex-col justify-between sm:flex">
+                <img alt="" class="block w-25 max-w-none" src="/assets/icon-quote.svg" />
+                <div class="flex items-center gap-6">
+                  <button aria-label="Depoimento anterior" class="flex h-10 w-10 items-center justify-center"
+                    data-company-prev="" type="button">
+                    <img alt="" class="block h-10 w-[21px] max-w-none"
+                      src="/assets/icon-arrow-right.svg" /></button><button aria-label="Próximo depoimento"
+                    class="flex h-10 w-10 items-center justify-center" data-company-next="" type="button">
+                    <img alt="" class="block h-10 w-[21px] max-w-none -scale-x-100"
+                      src="/assets/icon-arrow-right.svg" />
+                  </button>
+                </div>
+              </div>
+              <div class="flex min-h-[200px] min-w-0 flex-1 flex-col justify-between lg:max-w-[633px]"
+                data-company-slide="true">
+                <p class="font-medium text-base leading-5 text-pp-palette-gray lg:max-w-[565px]">
+                  Para nós do CRP Repasse Médico, o formato de remuneração da plataforma é simples e objetivo, dando
+                  uma ampla visão dos plantões pagos através dos relatórios, além da integração com sistemas de grande
+                  porte de pagamento, como Tasy e SoulMV. "
+                </p>
+                <div class="mt-[26px] flex items-end justify-between gap-6">
+                  <div>
+                    <p class="font-bold text-[22px] leading-[26px] tracking-[-0.3px] text-pp-palette-primary">
+                      Wagner Oliveira
+                    </p>
+                    <p class="font-medium text-base leading-[24px] text-pp-palette-gray">
+                      Gestor do Repasse Médicos - Hospitais DASA
+                    </p>
+                  </div>
+                  <div class="relative h-20 w-50 shrink-0 overflow-hidden rounded-[10px]">
+                    <img alt="DASA"
+                      class="pointer-events-none absolute left-0 top-[-42.77%] h-[185.55%] w-full max-w-none"
+                      src="/assets/logo-dasa-testimonial.png" />
                   </div>
                 </div>
-                <div
-                  class="flex min-h-[200px] min-w-0 flex-1 flex-col justify-between lg:max-w-[633px]"
-                  data-company-slide="true"
-                >
-                  <p class="font-medium text-base leading-5 text-pp-palette-gray lg:max-w-[565px]">
-                    Para nós do CRP Repasse Médico, o formato de remuneração da plataforma é simples e objetivo, dando
-                    uma ampla visão dos plantões pagos através dos relatórios, além da integração com sistemas de grande
-                    porte de pagamento, como Tasy e SoulMV. "
-                  </p>
-                  <div class="mt-[26px] flex items-end justify-between gap-6">
-                    <div>
-                      <p class="font-bold text-[22px] leading-[26px] tracking-[-0.3px] text-pp-palette-primary">
-                        Wagner Oliveira
-                      </p>
-                      <p class="font-medium text-base leading-[24px] text-pp-palette-gray">
-                        Gestor do Repasse Médicos - Hospitais DASA
-                      </p>
-                    </div>
-                    <div class="relative h-20 w-50 shrink-0 overflow-hidden rounded-[10px]">
-                      <img
-                        alt="DASA"
-                        class="pointer-events-none absolute left-0 top-[-42.77%] h-[185.55%] w-full max-w-none"
-                        src="/assets/logo-dasa-testimonial.png"
-                      />
-                    </div>
+                <div class="mt-6 flex items-center gap-6 sm:hidden">
+                  <button aria-label="Depoimento anterior" class="flex h-10 w-10 items-center justify-center"
+                    data-company-prev="" type="button">
+                    <img alt="" class="block h-10 w-[21px] max-w-none"
+                      src="/assets/icon-arrow-right.svg" /></button><button aria-label="Próximo depoimento"
+                    class="flex h-10 w-10 items-center justify-center" data-company-next="" type="button">
+                    <img alt="" class="block h-10 w-[21px] max-w-none -scale-x-100"
+                      src="/assets/icon-arrow-right.svg" />
+                  </button>
+                </div>
+              </div>
+              <div class="flex min-h-[200px] min-w-0 flex-1 flex-col justify-between lg:max-w-[633px]"
+                data-company-slide="true" hidden="">
+                <p class="font-medium text-base leading-5 text-pp-palette-gray lg:max-w-[565px]">
+                  Depoimento de exemplo: a plataforma trouxe mais previsibilidade para a gestão das escalas e
+                  agilidade no fechamento dos plantões. "
+                </p>
+                <div class="mt-[26px] flex items-end justify-between gap-6">
+                  <div>
+                    <p class="font-bold text-[22px] leading-[26px] tracking-[-0.3px] text-pp-palette-primary">
+                      Nome do Gestor
+                    </p>
+                    <p class="font-medium text-base leading-[24px] text-pp-palette-gray">
+                      Cargo - Hospital Vera Cruz
+                    </p>
                   </div>
-                  <div class="mt-6 flex items-center gap-6 sm:hidden">
-                    <button
-                      aria-label="Depoimento anterior"
-                      class="flex h-10 w-10 items-center justify-center"
-                      data-company-prev=""
-                      type="button"
-                    >
-                      <img alt="" class="block h-10 w-[21px] max-w-none" src="/assets/icon-arrow-right.svg" /></button
-                    ><button
-                      aria-label="Próximo depoimento"
-                      class="flex h-10 w-10 items-center justify-center"
-                      data-company-next=""
-                      type="button"
-                    >
-                      <img
-                        alt=""
-                        class="block h-10 w-[21px] max-w-none -scale-x-100"
-                        src="/assets/icon-arrow-right.svg"
-                      />
-                    </button>
+                  <div class="relative h-20 w-50 shrink-0 overflow-hidden rounded-[10px]">
+                    <img alt="Hospital Vera Cruz"
+                      class="pointer-events-none absolute inset-0 size-full max-w-none object-contain"
+                      src="/assets/logo-vera-cruz-hospital.png" />
                   </div>
                 </div>
-                <div
-                  class="flex min-h-[200px] min-w-0 flex-1 flex-col justify-between lg:max-w-[633px]"
-                  data-company-slide="true"
-                  hidden=""
-                >
-                  <p class="font-medium text-base leading-5 text-pp-palette-gray lg:max-w-[565px]">
-                    Depoimento de exemplo: a plataforma trouxe mais previsibilidade para a gestão das escalas e
-                    agilidade no fechamento dos plantões. "
-                  </p>
-                  <div class="mt-[26px] flex items-end justify-between gap-6">
-                    <div>
-                      <p class="font-bold text-[22px] leading-[26px] tracking-[-0.3px] text-pp-palette-primary">
-                        Nome do Gestor
-                      </p>
-                      <p class="font-medium text-base leading-[24px] text-pp-palette-gray">
-                        Cargo - Hospital Vera Cruz
-                      </p>
-                    </div>
-                    <div class="relative h-20 w-50 shrink-0 overflow-hidden rounded-[10px]">
-                      <img
-                        alt="Hospital Vera Cruz"
-                        class="pointer-events-none absolute inset-0 size-full max-w-none object-contain"
-                        src="/assets/logo-vera-cruz-hospital.png"
-                      />
-                    </div>
+                <div class="mt-6 flex items-center gap-6 sm:hidden">
+                  <button aria-label="Depoimento anterior" class="flex h-10 w-10 items-center justify-center"
+                    data-company-prev="" type="button">
+                    <img alt="" class="block h-10 w-[21px] max-w-none"
+                      src="/assets/icon-arrow-right.svg" /></button><button aria-label="Próximo depoimento"
+                    class="flex h-10 w-10 items-center justify-center" data-company-next="" type="button">
+                    <img alt="" class="block h-10 w-[21px] max-w-none -scale-x-100"
+                      src="/assets/icon-arrow-right.svg" />
+                  </button>
+                </div>
+              </div>
+              <div class="flex min-h-[200px] min-w-0 flex-1 flex-col justify-between lg:max-w-[633px]"
+                data-company-slide="true" hidden="">
+                <p class="font-medium text-base leading-5 text-pp-palette-gray lg:max-w-[565px]">
+                  Depoimento de exemplo: a integração e os relatórios simplificaram o controle financeiro e a
+                  comunicação com os profissionais. "
+                </p>
+                <div class="mt-[26px] flex items-end justify-between gap-6">
+                  <div>
+                    <p class="font-bold text-[22px] leading-[26px] tracking-[-0.3px] text-pp-palette-primary">
+                      Nome do Gestor
+                    </p>
+                    <p class="font-medium text-base leading-[24px] text-pp-palette-gray">Cargo - Rede Américas</p>
                   </div>
-                  <div class="mt-6 flex items-center gap-6 sm:hidden">
-                    <button
-                      aria-label="Depoimento anterior"
-                      class="flex h-10 w-10 items-center justify-center"
-                      data-company-prev=""
-                      type="button"
-                    >
-                      <img alt="" class="block h-10 w-[21px] max-w-none" src="/assets/icon-arrow-right.svg" /></button
-                    ><button
-                      aria-label="Próximo depoimento"
-                      class="flex h-10 w-10 items-center justify-center"
-                      data-company-next=""
-                      type="button"
-                    >
-                      <img
-                        alt=""
-                        class="block h-10 w-[21px] max-w-none -scale-x-100"
-                        src="/assets/icon-arrow-right.svg"
-                      />
-                    </button>
+                  <div class="relative h-20 w-50 shrink-0 overflow-hidden rounded-[10px]">
+                    <img alt="Rede Américas"
+                      class="pointer-events-none absolute inset-0 size-full max-w-none object-contain"
+                      src="/assets/logo-rede-americas.png" />
                   </div>
                 </div>
-                <div
-                  class="flex min-h-[200px] min-w-0 flex-1 flex-col justify-between lg:max-w-[633px]"
-                  data-company-slide="true"
-                  hidden=""
-                >
-                  <p class="font-medium text-base leading-5 text-pp-palette-gray lg:max-w-[565px]">
-                    Depoimento de exemplo: a integração e os relatórios simplificaram o controle financeiro e a
-                    comunicação com os profissionais. "
-                  </p>
-                  <div class="mt-[26px] flex items-end justify-between gap-6">
-                    <div>
-                      <p class="font-bold text-[22px] leading-[26px] tracking-[-0.3px] text-pp-palette-primary">
-                        Nome do Gestor
-                      </p>
-                      <p class="font-medium text-base leading-[24px] text-pp-palette-gray">Cargo - Rede Américas</p>
-                    </div>
-                    <div class="relative h-20 w-50 shrink-0 overflow-hidden rounded-[10px]">
-                      <img
-                        alt="Rede Américas"
-                        class="pointer-events-none absolute inset-0 size-full max-w-none object-contain"
-                        src="/assets/logo-rede-americas.png"
-                      />
-                    </div>
-                  </div>
-                  <div class="mt-6 flex items-center gap-6 sm:hidden">
-                    <button
-                      aria-label="Depoimento anterior"
-                      class="flex h-10 w-10 items-center justify-center"
-                      data-company-prev=""
-                      type="button"
-                    >
-                      <img alt="" class="block h-10 w-[21px] max-w-none" src="/assets/icon-arrow-right.svg" /></button
-                    ><button
-                      aria-label="Próximo depoimento"
-                      class="flex h-10 w-10 items-center justify-center"
-                      data-company-next=""
-                      type="button"
-                    >
-                      <img
-                        alt=""
-                        class="block h-10 w-[21px] max-w-none -scale-x-100"
-                        src="/assets/icon-arrow-right.svg"
-                      />
-                    </button>
-                  </div>
+                <div class="mt-6 flex items-center gap-6 sm:hidden">
+                  <button aria-label="Depoimento anterior" class="flex h-10 w-10 items-center justify-center"
+                    data-company-prev="" type="button">
+                    <img alt="" class="block h-10 w-[21px] max-w-none"
+                      src="/assets/icon-arrow-right.svg" /></button><button aria-label="Próximo depoimento"
+                    class="flex h-10 w-10 items-center justify-center" data-company-next="" type="button">
+                    <img alt="" class="block h-10 w-[21px] max-w-none -scale-x-100"
+                      src="/assets/icon-arrow-right.svg" />
+                  </button>
                 </div>
               </div>
             </div>
-            <div class="relative mx-auto flex h-[190px]"></div>
           </div>
-        </section>
-        <!-- ===== Rodapé ===== -->
-        <footer class="relative overflow-x-clip bg-pp-palette-primary-950 lg:min-h-165" id="contato">
-          <div class="absolute left-1/2 z-20 -mt-25 w-[min(96%,1200px)] -translate-x-1/2" id="artwork">
-            <img
-              alt="Vamos evoluir juntos?"
-              class="block h-auto w-full"
-              src="/assets/artwork-vamos-evoluir-juntos.png"
-            />
-          </div>
-          <div
-            class="absolute inset-0 opacity-50 mix-blend-overlay"
-            style="
+          <div class="relative mx-auto flex h-[190px]"></div>
+        </div>
+      </section>
+      <!-- ===== Rodapé ===== -->
+      <footer class="relative overflow-x-clip bg-pp-palette-primary-950 lg:min-h-165" id="contato">
+        <div class="absolute left-1/2 z-20 -mt-25 w-[min(96%,1200px)] -translate-x-1/2" id="artwork">
+          <img alt="Vamos evoluir juntos?" class="block h-auto w-full" src="/assets/artwork-vamos-evoluir-juntos.png" />
+        </div>
+        <div class="absolute inset-0 opacity-50 mix-blend-overlay" style="
               mask-image: url(&quot;/assets/mask-footer.svg&quot;);
               mask-size: 100% 100%;
               mask-repeat: no-repeat;
               mask-position: 0 0;
-            "
-          >
-            <img
-              alt=""
-              class="pointer-events-none absolute inset-0 size-full max-w-none object-cover object-[50%_65%]"
-              src="/assets/background-hospital-interior.jpg"
-            />
+            ">
+          <img alt="" class="pointer-events-none absolute inset-0 size-full max-w-none object-cover object-[50%_65%]"
+            src="/assets/background-hospital-interior.jpg" />
+        </div>
+        <div class="relative mx-auto max-w-300 px-4 pb-16 pt-20 xl:px-0">
+          <div class="flex justify-center">
+            <a class="rounded-full bg-pp-palette-tertiary-500 px-6 py-5 text-center text-2xl text-pp-palette-primary-900 sm:px-15 sm:text-[40px]"
+              href="https://www.pegaplantao.com.br/cadastro"><span class="font-bold leading-[40px]">EXPERIMENTE.
+              </span><span class="font-normal leading-[40px]">COMECE AGORA!</span></a>
           </div>
-          <div class="relative mx-auto max-w-300 px-4 pb-16 pt-20 xl:px-0">
-            <div class="flex justify-center">
-              <a
-                class="rounded-full bg-pp-palette-tertiary-500 px-6 py-5 text-center text-2xl text-pp-palette-primary-900 sm:px-15 sm:text-[40px]"
-                href="https://www.pegaplantao.com.br/cadastro"
-                ><span class="font-bold leading-[40px]">EXPERIMENTE. </span
-                ><span class="font-normal leading-[40px]">COMECE AGORA!</span></a
-              >
+          <div class="mt-[73px] grid gap-12 lg:grid-cols-3">
+            <div class="flex flex-col items-start">
+              <img alt="Pega Plantão" class="block h-[31.286px] w-62.5 max-w-none"
+                src="/assets/logo-pega-plantao-footer.svg" />
+              <p class="mt-7 w-85.5 max-w-full font-roboto text-xs font-medium leading-4 text-pp-palette-tertiary">
+                O Pega Plantão é uma solução eficaz para gestão de escalas, plantões e profissionais que utiliza uma
+                plataforma inteligente na nuvem e aplicativos, eliminando erros de gestão, comunicação e pagamentos.
+              </p>
+              <div class="mt-[55px] flex items-center gap-10">
+                <img alt="Instagram" class="block size-6 max-w-none" src="/assets/social-instagram.svg" /><img
+                  alt="Facebook" class="block h-5.5 w-[11.407px] max-w-none" src="/assets/social-facebook.svg" /><img
+                  alt="LinkedIn" class="block h-5.5 w-[20.842px] max-w-none" src="/assets/social-linkedin.svg" /><img
+                  alt="YouTube" class="block h-4.5 w-[23.992px] max-w-none" src="/assets/social-youtube.svg" />
+              </div>
+              <p class="mt-[38px] font-roboto text-xs font-medium leading-4 text-pp-palette-tertiary">
+                © Pega Plantão. Todos os direitos reservados.
+              </p>
             </div>
-            <div class="mt-[73px] grid gap-12 lg:grid-cols-3">
-              <div class="flex flex-col items-start">
-                <img
-                  alt="Pega Plantão"
-                  class="block h-[31.286px] w-62.5 max-w-none"
-                  src="/assets/logo-pega-plantao-footer.svg"
-                />
-                <p
-                  class="mt-7 w-85.5 max-w-full font-roboto text-xs font-medium leading-4 text-pp-palette-tertiary"
-                >
-                  O Pega Plantão é uma solução eficaz para gestão de escalas, plantões e profissionais que utiliza uma
-                  plataforma inteligente na nuvem e aplicativos, eliminando erros de gestão, comunicação e pagamentos.
-                </p>
-                <div class="mt-[55px] flex items-center gap-10">
-                  <img alt="Instagram" class="block size-6 max-w-none" src="/assets/social-instagram.svg" /><img
-                    alt="Facebook"
-                    class="block h-5.5 w-[11.407px] max-w-none"
-                    src="/assets/social-facebook.svg"
-                  /><img
-                    alt="LinkedIn"
-                    class="block h-5.5 w-[20.842px] max-w-none"
-                    src="/assets/social-linkedin.svg"
-                  /><img alt="YouTube" class="block h-4.5 w-[23.992px] max-w-none" src="/assets/social-youtube.svg" />
-                </div>
-                <p class="mt-[38px] font-roboto text-xs font-medium leading-4 text-pp-palette-tertiary">
-                  © Pega Plantão. Todos os direitos reservados.
+            <div class="flex flex-col items-center">
+              <div class="font-bold w-[351px] max-w-full text-center text-lg text-white">
+                <p class="leading-5">Sua informação segura:</p>
+                <p class="leading-5">
+                  <span class="font-normal">Estamos adequados as normas da </span><span
+                    class="text-pp-palette-tertiary underline">LGPD</span>
                 </p>
               </div>
-              <div class="flex flex-col items-center">
-                <div class="font-bold w-[351px] max-w-full text-center text-lg text-white">
-                  <p class="leading-5">Sua informação segura:</p>
-                  <p class="leading-5">
-                    <span class="font-normal">Estamos adequados as normas da </span
-                    ><span class="text-pp-palette-tertiary underline">LGPD</span>
-                  </p>
-                </div>
-                <img
-                  alt="Microsoft Partner"
-                  class="mt-[43px] block h-[55.51px] w-50 max-w-none object-cover"
-                  src="/assets/logo-microsoft-partner.png"
-                /><img
-                  alt="GoDaddy Security"
-                  class="mt-[50px] block h-13.5 w-62 max-w-none object-cover"
-                  src="/assets/logo-godaddy-security.png"
-                />
-              </div>
-              <div class="font-medium flex flex-col lg:items-end lg:text-right">
-                <p class="font-bold text-xl leading-[24px] text-white">A EMPRESA</p>
-                <ul class="mt-[35px] text-base leading-5 text-pp-palette-tertiary">
-                  <li class="font-normal">Gestão de Escalas</li>
-                  <li class="font-normal">Blog</li>
-                  <li class="font-normal">Central de Ajuda</li>
-                  <li class="font-normal">Novidades</li>
-                  <li class="font-normal">Quem Somos</li>
-                  <li class="font-normal">Perguntas Frequentes</li>
-                  <li class="font-normal">Política de Cookies</li>
-                  <li class="font-normal">Política de Privacidade</li>
-                  <li class="font-normal">Termos de Uso</li>
-                </ul>
-              </div>
+              <img alt="Microsoft Partner" class="mt-[43px] block h-[55.51px] w-50 max-w-none object-cover"
+                src="/assets/logo-microsoft-partner.png" /><img alt="GoDaddy Security"
+                class="mt-[50px] block h-13.5 w-62 max-w-none object-cover" src="/assets/logo-godaddy-security.png" />
+            </div>
+            <div class="font-medium flex flex-col lg:items-end lg:text-right">
+              <p class="font-bold text-xl leading-[24px] text-white">A EMPRESA</p>
+              <ul class="mt-[35px] text-base leading-5 text-pp-palette-tertiary">
+                <li class="font-normal">Gestão de Escalas</li>
+                <li class="font-normal">Blog</li>
+                <li class="font-normal">Central de Ajuda</li>
+                <li class="font-normal">Novidades</li>
+                <li class="font-normal">Quem Somos</li>
+                <li class="font-normal">Perguntas Frequentes</li>
+                <li class="font-normal">Política de Cookies</li>
+                <li class="font-normal">Política de Privacidade</li>
+                <li class="font-normal">Termos de Uso</li>
+              </ul>
             </div>
           </div>
-        </footer>
-      </div>
-    </main>
-  </body>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+
 </html>
